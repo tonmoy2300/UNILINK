@@ -23,7 +23,7 @@ class NewClubAnnouncement extends Notification
     {
         return [
             'message' => "New announcement in \"{$this->post->club->name}\": ".\Illuminate\Support\Str::limit($this->post->content, 80),
-            'url' => route('clubs.show', $this->post->club),
+            'url' => route('clubs.show', $this->post->club, absolute: false),
         ];
     }
 }

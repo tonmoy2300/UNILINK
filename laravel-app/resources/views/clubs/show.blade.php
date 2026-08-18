@@ -119,16 +119,21 @@
                                 </span>
                             </div>
                         </div>
-                        @if ($isOwner && $role !== 'owner')
-                            <form action="{{ route('clubs.members.role', [$club, $member]) }}" method="POST" class="flex items-center gap-2">
-                                @csrf
-                                <select name="role" onchange="this.form.submit()" class="field !w-auto text-sm py-1.5">
-                                    <option value="member" @selected($role === 'member')>Member</option>
-                                    <option value="admin" @selected($role === 'admin')>Admin</option>
-                                    <option value="moderator" @selected($role === 'moderator')>Manager</option>
-                                </select>
-                            </form>
-                        @endif
+                        <div class="flex items-center gap-3">
+                            @unless ($member->id === auth()->id())
+                                <a href="{{ route('messages.show', $member) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">Message</a>
+                            @endunless
+                            @if ($isOwner && $role !== 'owner')
+                                <form action="{{ route('clubs.members.role', [$club, $member]) }}" method="POST" class="flex items-center gap-2">
+                                    @csrf
+                                    <select name="role" onchange="this.form.submit()" class="field !w-auto text-sm py-1.5">
+                                        <option value="member" @selected($role === 'member')>Member</option>
+                                        <option value="admin" @selected($role === 'admin')>Admin</option>
+                                        <option value="moderator" @selected($role === 'moderator')>Manager</option>
+                                    </select>
+                                </form>
+                            @endif
+                        </div>
                     </div>
                 @endforeach
             </div>

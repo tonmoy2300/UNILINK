@@ -7,6 +7,8 @@ use App\Http\Requests\StoreCompetitionRequest;
 use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\Competition;
 use App\Models\CompetitionRequest;
+use App\Notifications\CompetitionRequestDecided;
+use App\Notifications\NewCompetitionRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -47,17 +49,21 @@ class CompetitionController extends Controller
 
         $myRequest?->load('messages.sender');
 
+        $groupChatVisible = $competition->isGroupChatVisibleTo($request->user());
+
         return view('competitions.show', [
             'competition' => $competition,
             'myRequest' => $myRequest,
             'isOrganizer' => $isOrganizer,
             'requests' => $isOrganizer ? $competition->requests()->with(['user', 'messages.sender'])->get() : collect(),
+            'groupChatVisible' => $groupChatVisible,
+            'groupMessages' => $groupChatVisible ? $competition->groupMessages()->with('sender')->get() : collect(),
         ]);
     }
 
     public function reply(StorePrivateMessageRequest $request, CompetitionRequest $competitionRequest): RedirectResponse
     {
-        abort_unless($competitionRequest->isVisibleTo($request->user()), 403);
+        abort_unless($competitionRequest->canMessage($request->user()), 403);
 
         $competitionRequest->messages()->create([
             'sender_id' => $request->user()->id,
@@ -65,6 +71,18 @@ class CompetitionController extends Controller
         ]);
 
         return redirect()->route('competitions.show', $competitionRequest->competition_id);
+    }
+
+    public function groupReply(StorePrivateMessageRequest $request, Competition $competition): RedirectResponse
+    {
+        abort_unless($competition->isGroupChatVisibleTo($request->user()), 403);
+
+        $competition->groupMessages()->create([
+            'sender_id' => $request->user()->id,
+            'body' => $request->validated('body'),
+        ]);
+
+        return redirect()->route('competitions.show', $competition);
     }
 
     public function join(JoinCompetitionRequest $request, Competition $competition): RedirectResponse
@@ -77,10 +95,38 @@ class CompetitionController extends Controller
             return back()->withErrors(['competition' => 'This competition has reached its maximum number of participants.']);
         }
 
-        $competition->requests()->firstOrCreate(
+        $competitionRequest = $competition->requests()->firstOrCreate(
             ['user_id' => $request->user()->id],
             ['message' => $request->validated('message')]
         );
+
+        if ($competitionRequest->wasRecentlyCreated) {
+            $competition->organizer->notify(new NewCompetitionRequest($competitionRequest));
+        }
+
+        return redirect()->route('competitions.show', $competition);
+    }
+
+    public function approveRequest(Request $request, Competition $competition, CompetitionRequest $competitionRequest): RedirectResponse
+    {
+        $this->authorize('close', $competition);
+
+        abort_unless($competitionRequest->competition_id === $competition->id, 404);
+
+        $competitionRequest->update(['status' => 'approved']);
+        $competitionRequest->user->notify(new CompetitionRequestDecided($competitionRequest));
+
+        return redirect()->route('competitions.show', $competition);
+    }
+
+    public function rejectRequest(Request $request, Competition $competition, CompetitionRequest $competitionRequest): RedirectResponse
+    {
+        $this->authorize('close', $competition);
+
+        abort_unless($competitionRequest->competition_id === $competition->id, 404);
+
+        $competitionRequest->update(['status' => 'rejected']);
+        $competitionRequest->user->notify(new CompetitionRequestDecided($competitionRequest));
 
         return redirect()->route('competitions.show', $competition);
     }

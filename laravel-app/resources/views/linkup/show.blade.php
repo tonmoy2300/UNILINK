@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', $linkup->title . ' - UNILINK')
 
@@ -6,12 +6,31 @@
 <div class="py-12">
     <div class="max-w-2xl mx-auto px-4 space-y-6">
         <div class="card p-6">
-            <div class="flex items-center space-x-3 mb-4">
-                <img src="{{ $linkup->user->profile_photo_url }}" alt="{{ $linkup->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
-                <div>
-                    <h4 class="font-semibold text-ink-900">{{ $linkup->user->name }}</h4>
-                    <span class="pill bg-green-100 text-green-700 border-2 border-ink">{{ ucfirst(str_replace('_', ' ', $linkup->category)) }}</span>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                    <img src="{{ $linkup->user->profile_photo_url }}" alt="{{ $linkup->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
+                    <div>
+                        <h4 class="font-semibold text-ink-900">{{ $linkup->user->name }}</h4>
+                        <span class="pill bg-green-100 text-green-700 border-2 border-ink">{{ ucfirst(str_replace('_', ' ', $linkup->category)) }}</span>
+                    </div>
                 </div>
+                @if ($isOwner || auth()->user()->isAdmin())
+                    <div class="flex items-center gap-3">
+                        @unless ($isOwner)
+                            <form action="{{ route('reports.store') }}" method="POST" onsubmit="this.reason.value = prompt('Why are you flagging this LinkUp post?') || ''; return this.reason.value !== '';">
+                                @csrf
+                                <input type="hidden" name="reportable_type" value="linkup">
+                                <input type="hidden" name="reportable_id" value="{{ $linkup->id }}">
+                                <input type="hidden" name="reason" value="">
+                                <button type="submit" class="text-sm font-semibold text-ink-600 hover:text-ink-800">Flag</button>
+                            </form>
+                        @endunless
+                        <form action="{{ route('linkup.destroy', $linkup) }}" method="POST" onsubmit="return confirm('Delete this LinkUp post?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-800">Delete</button>
+                        </form>
+                    </div>
+                @endif
             </div>
             <h1 class="text-2xl font-display font-extrabold tracking-tight text-ink-900 mb-2">{{ $linkup->title }}</h1>
             <p class="text-ink-700 mb-4">{{ $linkup->description }}</p>
@@ -37,14 +56,35 @@
                 <div class="space-y-4">
                     @forelse ($linkup->responses as $response)
                         <div class="border-t border-ink-200 pt-4">
-                            <div class="flex items-center space-x-3">
-                                <img src="{{ $response->user->profile_photo_url }}" alt="{{ $response->user->name }}" class="w-8 h-8 rounded-full border border-ink-200">
-                                <div>
-                                    <p class="font-semibold text-sm">{{ $response->user->name }}</p>
-                                    <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) â€” {{ $response->message }} @endif</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="{{ $response->user->profile_photo_url }}" alt="{{ $response->user->name }}" class="w-8 h-8 rounded-full border border-ink-200">
+                                    <div>
+                                        <p class="font-semibold text-sm">{{ $response->user->name }}</p>
+                                        <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) &mdash; {{ $response->message }} @endif</p>
+                                    </div>
                                 </div>
+                                <span class="pill border-2 border-ink {{ match($response->status) {
+                                    'approved' => 'bg-green-100 text-green-700',
+                                    'rejected' => 'bg-coral-100 text-coral-700',
+                                    default => 'bg-yellow-100 text-title',
+                                } }}">{{ ucfirst($response->status) }}</span>
                             </div>
-                            @if ($response->isVisibleTo(auth()->user()))
+
+                            @if ($response->status === 'pending' && $response->response === 'interested')
+                                <div class="flex gap-3 mt-3">
+                                    <form action="{{ route('linkup.responses.approve', [$linkup, $response]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-green text-sm">Approve</button>
+                                    </form>
+                                    <form action="{{ route('linkup.responses.reject', [$linkup, $response]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-danger text-sm">Reject</button>
+                                    </form>
+                                </div>
+                            @endif
+
+                            @if ($response->canMessage(auth()->user()))
                                 <x-private-thread :messages="$response->messages" :action="route('linkup.responses.reply', $response)" />
                             @endif
                         </div>
@@ -74,8 +114,18 @@
                     </button>
                 </form>
 
-                @if ($myResponse && $myResponse->isVisibleTo(auth()->user()))
-                    <x-private-thread :messages="$myResponse->messages" :action="route('linkup.responses.reply', $myResponse)" />
+                @if ($myResponse)
+                    <p class="text-sm text-ink-600 mt-4">
+                        Your response is
+                        <span class="font-semibold">{{ $myResponse->status }}</span>.
+                        @if ($myResponse->status === 'pending')
+                            The organizer hasn't reviewed it yet.
+                        @endif
+                    </p>
+
+                    @if ($myResponse->canMessage(auth()->user()))
+                        <x-private-thread :messages="$myResponse->messages" :action="route('linkup.responses.reply', $myResponse)" />
+                    @endif
                 @endif
             </div>
         @endif

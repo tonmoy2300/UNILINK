@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\BloodResponse;
 use App\Models\Club;
+use App\Models\Competition;
 use App\Models\CompetitionRequest;
+use App\Models\LinkupRequest;
 use App\Models\LinkupResponse;
 use App\Models\Post;
 use App\Models\User;
@@ -32,9 +34,11 @@ class AppServiceProvider extends ServiceProvider
             'post' => Post::class,
             'club' => Club::class,
             'user' => User::class,
+            'linkup' => LinkupRequest::class,
             'linkup_response' => LinkupResponse::class,
             'blood_response' => BloodResponse::class,
             'competition_request' => CompetitionRequest::class,
+            'competition' => Competition::class,
         ]);
 
         RateLimiter::for('content-writes', function ($request) {

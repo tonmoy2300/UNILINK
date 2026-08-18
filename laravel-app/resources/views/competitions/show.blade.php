@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', $competition->name . ' - UNILINK')
 
@@ -30,6 +30,7 @@
                 @endif
                 <p>
                     {{ $competition->requests()->count() }}{{ $competition->max_participants ? ' / ' . $competition->max_participants : '' }} registered
+                    &middot; {{ $competition->approvedRequests()->count() }} approved
                 </p>
                 @if ($competition->prize_pool)
                     <p>Prize: {{ $competition->prize_pool }}</p>
@@ -50,12 +51,34 @@
                 <div class="space-y-3">
                     @forelse ($requests as $req)
                         <div class="border-t border-ink-200 pt-3">
-                            <p class="font-semibold text-sm">{{ $req->user->name }}</p>
-                            @if ($req->message)
-                                <p class="text-sm text-ink-600">{{ $req->message }}</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-semibold text-sm">{{ $req->user->name }}</p>
+                                    @if ($req->message)
+                                        <p class="text-sm text-ink-600">{{ $req->message }}</p>
+                                    @endif
+                                </div>
+                                <span class="pill border-2 border-ink {{ match($req->status) {
+                                    'approved' => 'bg-green-100 text-green-700',
+                                    'rejected' => 'bg-coral-100 text-coral-700',
+                                    default => 'bg-yellow-100 text-title',
+                                } }}">{{ ucfirst($req->status) }}</span>
+                            </div>
+
+                            @if ($req->status === 'pending')
+                                <div class="flex gap-3 mt-3">
+                                    <form action="{{ route('competitions.requests.approve', [$competition, $req]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-green text-sm">Approve</button>
+                                    </form>
+                                    <form action="{{ route('competitions.requests.reject', [$competition, $req]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-danger text-sm">Reject</button>
+                                    </form>
+                                </div>
                             @endif
 
-                            @if ($req->isVisibleTo(auth()->user()))
+                            @if ($req->canMessage(auth()->user()))
                                 <x-private-thread :messages="$req->messages" :action="route('competitions.requests.reply', $req)" />
                             @endif
                         </div>
@@ -67,9 +90,12 @@
         @else
             <div class="card p-6">
                 @if ($myRequest)
-                    <p class="text-sm text-ink-600">You've already applied to this competition.</p>
+                    <p class="text-sm text-ink-600">
+                        You've already applied to this competition &mdash;
+                        <span class="font-semibold">{{ $myRequest->status }}</span>.
+                    </p>
 
-                    @if ($myRequest->isVisibleTo(auth()->user()))
+                    @if ($myRequest->canMessage(auth()->user()))
                         <x-private-thread :messages="$myRequest->messages" :action="route('competitions.requests.reply', $myRequest)" />
                     @endif
                 @elseif ($competition->status !== 'open')
@@ -82,6 +108,12 @@
                         <button type="submit" class="btn-primary">Apply</button>
                     </form>
                 @endif
+            </div>
+        @endif
+
+        @if ($groupChatVisible)
+            <div class="card p-6 pt-2">
+                <x-private-thread :messages="$groupMessages" :action="route('competitions.group.reply', $competition)" title="Group chat" subtitle="Visible to the organizer and every approved participant." />
             </div>
         @endif
     </div>

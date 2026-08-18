@@ -23,7 +23,7 @@ class NewBloodResponse extends Notification
     {
         return [
             'message' => "{$this->response->donor->name} offered to help with your {$this->response->bloodRequest->blood_group} blood request.",
-            'url' => route('blood.show', $this->response->bloodRequest),
+            'url' => route('blood.show', $this->response->bloodRequest, absolute: false),
         ];
     }
 }

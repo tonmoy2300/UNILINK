@@ -21,7 +21,17 @@
                             @unless ($notification->read_at)
                                 <span class="pill-accent">New</span>
                             @endunless
-                            <a href="{{ $notification->data['url'] ?? '#' }}" class="text-ink-900 hover:text-ink-700">
+                            @php
+                                // Older notifications may have stored a full absolute URL
+                                // (baked in with whatever host/port was active at creation
+                                // time). Only keep the path+query so the link always resolves
+                                // against the site's current host instead of a stale one.
+                                $notificationUrl = $notification->data['url'] ?? null;
+                                $notificationPath = $notificationUrl
+                                    ? (parse_url($notificationUrl, PHP_URL_PATH) ?? '') . (($q = parse_url($notificationUrl, PHP_URL_QUERY)) ? "?{$q}" : '')
+                                    : '#';
+                            @endphp
+                            <a href="{{ $notificationPath ?: '#' }}" class="text-ink-900 hover:text-ink-700">
                                 {{ $notification->data['message'] ?? 'Notification' }}
                             </a>
                         </div>

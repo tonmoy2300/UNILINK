@@ -13,6 +13,7 @@ class LinkupResponse extends Model
         'user_id',
         'response',
         'message',
+        'status',
     ];
 
     public function linkupRequest(): BelongsTo
@@ -33,5 +34,10 @@ class LinkupResponse extends Model
     public function isVisibleTo(User $user): bool
     {
         return $user->id === $this->user_id || $user->id === $this->linkupRequest->user_id;
+    }
+
+    public function canMessage(User $user): bool
+    {
+        return $this->status === 'approved' && $this->isVisibleTo($user);
     }
 }

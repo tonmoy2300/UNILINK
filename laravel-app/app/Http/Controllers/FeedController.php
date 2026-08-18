@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\StorePostRequest;
+use App\Models\BloodRequest;
+use App\Models\Club;
+use App\Models\LinkupRequest;
 use App\Models\Post;
 use App\Models\PostComment;
 use App\Models\PostLike;
@@ -29,7 +32,13 @@ class FeedController extends Controller
             $post->setAttribute('liked_by_viewer', $likedPostIds->contains($post->id));
         }
 
-        return view('feed.home', ['posts' => $posts]);
+        $pulse = [
+            'open_linkups' => LinkupRequest::where('status', 'open')->count(),
+            'open_blood_requests' => BloodRequest::where('status', 'open')->count(),
+            'active_clubs' => Club::count(),
+        ];
+
+        return view('feed.home', ['posts' => $posts, 'pulse' => $pulse]);
     }
 
     public function store(StorePostRequest $request): RedirectResponse

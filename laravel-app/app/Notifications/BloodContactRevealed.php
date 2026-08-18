@@ -23,7 +23,7 @@ class BloodContactRevealed extends Notification
     {
         return [
             'message' => 'Contact details have been shared for your blood request match. Check the request page.',
-            'url' => route('blood.show', $this->response->bloodRequest),
+            'url' => route('blood.show', $this->response->bloodRequest, absolute: false),
         ];
     }
 }

@@ -27,7 +27,7 @@ class ClubMembershipDecided extends Notification
             'message' => $this->membership->status === 'approved'
                 ? "Your request to join \"{$club->name}\" was approved."
                 : "Your request to join \"{$club->name}\" was declined.",
-            'url' => route('clubs.show', $club),
+            'url' => route('clubs.show', $club, absolute: false),
         ];
     }
 }

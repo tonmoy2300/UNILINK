@@ -25,7 +25,7 @@ class NewClubJoinRequest extends Notification
 
         return [
             'message' => "{$this->membership->user->name} requested to join \"{$club->name}\".",
-            'url' => route('clubs.show', $club),
+            'url' => route('clubs.show', $club, absolute: false),
         ];
     }
 }

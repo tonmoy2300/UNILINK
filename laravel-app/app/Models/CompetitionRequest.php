@@ -12,6 +12,7 @@ class CompetitionRequest extends Model
         'competition_id',
         'user_id',
         'message',
+        'status',
     ];
 
     public function competition(): BelongsTo
@@ -32,5 +33,10 @@ class CompetitionRequest extends Model
     public function isVisibleTo(User $user): bool
     {
         return $user->id === $this->user_id || $user->id === $this->competition->organizer_id;
+    }
+
+    public function canMessage(User $user): bool
+    {
+        return $this->status === 'approved' && $this->isVisibleTo($user);
     }
 }

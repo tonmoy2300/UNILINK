@@ -126,6 +126,17 @@ class CompetitionTest extends TestCase
             ->where('user_id', $applicant->id)
             ->firstOrFail();
 
+        // Messaging is locked until the organizer approves the applicant.
+        $this->actingAs($applicant)
+            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Too early'])
+            ->assertForbidden();
+
+        $this->actingAs($organizer)
+            ->post(route('competitions.requests.approve', [$competition, $competitionRequest]))
+            ->assertRedirect(route('competitions.show', $competition));
+
+        $this->assertSame('approved', $competitionRequest->fresh()->status);
+
         // Applicant (request owner) can reply.
         $this->actingAs($applicant)
             ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'What should I bring?'])
@@ -159,5 +170,53 @@ class CompetitionTest extends TestCase
         $this->actingAs($stranger)
             ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Let me in'])
             ->assertForbidden();
+    }
+
+    public function test_group_chat_unlocks_once_two_applicants_are_approved(): void
+    {
+        $organizer = User::factory()->create();
+        $competition = Competition::factory()->create([
+            'organizer_id' => $organizer->id,
+            'max_participants' => 5,
+            'status' => 'open',
+        ]);
+
+        $first = User::factory()->create();
+        $second = User::factory()->create();
+        $this->actingAs($first)->post(route('competitions.join', $competition), ['message' => 'In']);
+        $this->actingAs($second)->post(route('competitions.join', $competition), ['message' => 'In too']);
+
+        $firstRequest = CompetitionRequest::where('user_id', $first->id)->firstOrFail();
+        $secondRequest = CompetitionRequest::where('user_id', $second->id)->firstOrFail();
+
+        // Only one approved so far: no group chat yet.
+        $this->actingAs($organizer)->post(route('competitions.requests.approve', [$competition, $firstRequest]));
+        $this->actingAs($first)
+            ->post(route('competitions.group.reply', $competition), ['body' => 'Hello?'])
+            ->assertForbidden();
+
+        // Second approval brings the group to two — group chat unlocks.
+        $this->actingAs($organizer)->post(route('competitions.requests.approve', [$competition, $secondRequest]));
+
+        $this->actingAs($organizer)
+            ->post(route('competitions.group.reply', $competition), ['body' => 'Welcome both!'])
+            ->assertRedirect(route('competitions.show', $competition));
+
+        $this->actingAs($first)
+            ->post(route('competitions.group.reply', $competition), ['body' => 'Thanks!'])
+            ->assertRedirect(route('competitions.show', $competition));
+
+        $stranger = User::factory()->create();
+        $this->actingAs($stranger)
+            ->post(route('competitions.group.reply', $competition), ['body' => 'Can I join the chat?'])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'competition',
+            'repliable_id' => $competition->id,
+            'sender_id' => $organizer->id,
+            'body' => 'Welcome both!',
+        ]);
+        $this->assertSame(2, $competition->groupMessages()->count());
     }
 }

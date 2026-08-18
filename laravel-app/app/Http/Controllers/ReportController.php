@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreReportRequest;
 use App\Models\Club;
+use App\Models\LinkupRequest;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +18,7 @@ class ReportController extends Controller
             'post' => Post::class,
             'club' => Club::class,
             'user' => User::class,
+            'linkup' => LinkupRequest::class,
         };
 
         $reportable = $modelClass::findOrFail($request->validated('reportable_id'));

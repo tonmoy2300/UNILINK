@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -38,7 +39,9 @@ class AdminController extends Controller
             ->latest()
             ->paginate(20);
 
-        return view('admin.dashboard', ['stats' => $stats, 'users' => $users]);
+        $clubs = Club::orderBy('name')->pluck('name', 'id');
+
+        return view('admin.dashboard', ['stats' => $stats, 'users' => $users, 'clubs' => $clubs]);
     }
 
     public function toggleBan(Request $request, User $user): RedirectResponse
@@ -59,6 +62,34 @@ class AdminController extends Controller
         ]);
 
         return back();
+    }
+
+    public function assignClubAdmin(Request $request, User $user): RedirectResponse
+    {
+        $validated = $request->validate([
+            'club_id' => ['required', 'integer', 'exists:clubs,id'],
+            'role' => ['required', Rule::in(['manager', 'admin'])],
+        ]);
+
+        $club = Club::findOrFail($validated['club_id']);
+
+        if (! $club->members()->where('users.id', $user->id)->exists()) {
+            return back()->withErrors(['club' => 'That user must be a member of the club before they can be made an admin.']);
+        }
+
+        $club->admins()->updateOrCreate(
+            ['user_id' => $user->id],
+            ['role' => $validated['role'], 'assigned_at' => now()]
+        );
+
+        Log::channel('stack')->warning('Club admin assigned by platform admin', [
+            'admin_id' => $request->user()->id,
+            'user_id' => $user->id,
+            'club_id' => $club->id,
+            'role' => $validated['role'],
+        ]);
+
+        return back()->with('status', 'Club role assigned.');
     }
 
     public function resolveReport(Request $request, Report $report): RedirectResponse

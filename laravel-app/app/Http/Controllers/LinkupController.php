@@ -7,6 +7,7 @@ use App\Http\Requests\StoreLinkupRequest;
 use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\LinkupRequest;
 use App\Models\LinkupResponse;
+use App\Notifications\LinkupResponseDecided;
 use App\Notifications\NewLinkupResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -55,7 +56,7 @@ class LinkupController extends Controller
 
     public function reply(StorePrivateMessageRequest $request, LinkupResponse $response): RedirectResponse
     {
-        abort_unless($response->isVisibleTo($request->user()), 403);
+        abort_unless($response->canMessage($request->user()), 403);
 
         $response->messages()->create([
             'sender_id' => $request->user()->id,
@@ -71,12 +72,36 @@ class LinkupController extends Controller
 
         $response = $linkup->responses()->updateOrCreate(
             ['user_id' => $request->user()->id],
-            $request->validated()
+            $request->validated() + ['status' => 'pending']
         );
 
         if ($response->response === 'interested') {
             $linkup->user->notify(new NewLinkupResponse($response));
         }
+
+        return redirect()->route('linkup.show', $linkup);
+    }
+
+    public function approveResponse(Request $request, LinkupRequest $linkup, LinkupResponse $response): RedirectResponse
+    {
+        $this->authorize('update', $linkup);
+
+        abort_unless($response->linkup_request_id === $linkup->id, 404);
+
+        $response->update(['status' => 'approved']);
+        $response->user->notify(new LinkupResponseDecided($response));
+
+        return redirect()->route('linkup.show', $linkup);
+    }
+
+    public function rejectResponse(Request $request, LinkupRequest $linkup, LinkupResponse $response): RedirectResponse
+    {
+        $this->authorize('update', $linkup);
+
+        abort_unless($response->linkup_request_id === $linkup->id, 404);
+
+        $response->update(['status' => 'rejected']);
+        $response->user->notify(new LinkupResponseDecided($response));
 
         return redirect()->route('linkup.show', $linkup);
     }

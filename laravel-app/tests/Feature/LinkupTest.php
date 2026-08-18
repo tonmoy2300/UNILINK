@@ -58,6 +58,17 @@ class LinkupTest extends TestCase
 
         $response = $linkup->responses()->where('user_id', $responder->id)->firstOrFail();
 
+        // Messaging is locked until the request owner approves the response.
+        $this->actingAs($responder)
+            ->post(route('linkup.responses.reply', $response), ['body' => 'Too early'])
+            ->assertForbidden();
+
+        $this->actingAs($requester)
+            ->post(route('linkup.responses.approve', [$linkup, $response]))
+            ->assertRedirect(route('linkup.show', $linkup));
+
+        $this->assertSame('approved', $response->fresh()->status);
+
         // Response owner can reply.
         $this->actingAs($responder)
             ->post(route('linkup.responses.reply', $response), ['body' => 'When do we meet?'])
@@ -91,5 +102,26 @@ class LinkupTest extends TestCase
         $this->actingAs($stranger)
             ->post(route('linkup.responses.reply', $response), ['body' => 'Let me in'])
             ->assertForbidden();
+    }
+
+    public function test_only_the_request_owner_can_approve_or_reject_a_response(): void
+    {
+        $requester = User::factory()->create();
+        $linkup = LinkupRequest::factory()->create(['user_id' => $requester->id]);
+
+        $responder = User::factory()->create();
+        $this->actingAs($responder)->post(route('linkup.respond', $linkup), ['response' => 'interested']);
+        $response = $linkup->responses()->where('user_id', $responder->id)->firstOrFail();
+
+        $stranger = User::factory()->create();
+        $this->actingAs($stranger)
+            ->post(route('linkup.responses.approve', [$linkup, $response]))
+            ->assertForbidden();
+
+        $this->actingAs($requester)
+            ->post(route('linkup.responses.reject', [$linkup, $response]))
+            ->assertRedirect(route('linkup.show', $linkup));
+
+        $this->assertSame('rejected', $response->fresh()->status);
     }
 }

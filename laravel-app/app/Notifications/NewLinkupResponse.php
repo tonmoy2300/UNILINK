@@ -25,7 +25,7 @@ class NewLinkupResponse extends Notification
 
         return [
             'message' => "{$this->response->user->name} responded to your LinkUp post \"{$request->title}\".",
-            'url' => route('linkup.show', $request),
+            'url' => route('linkup.show', $request, absolute: false),
         ];
     }
 }

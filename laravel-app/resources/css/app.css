@@ -156,6 +156,18 @@
         }
     }
 
+    /* Passive content (feed posts, list rows) shouldn't jump on hover the way
+       a clickable tile does — keep the border/shadow language, skip the lift. */
+    .card-static {
+        @apply rounded-xl2 border-2 border-ink bg-white p-6;
+        box-shadow: var(--shadow-brutal);
+    }
+
+    /* Small colored icon chip used in quick-link lists */
+    .icon-chip {
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink;
+    }
+
     /* ---------------------------------------------------------------
        Pills / badges
        ------------------------------------------------------------- */

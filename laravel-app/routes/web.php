@@ -6,6 +6,7 @@ use App\Http\Controllers\ClubController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\LinkupController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -51,6 +52,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/competitions', [CompetitionController::class, 'store'])->middleware('throttle:content-writes')->name('competitions.store');
     Route::get('/competitions/{competition}', [CompetitionController::class, 'show'])->name('competitions.show');
     Route::post('/competitions/{competition}/join', [CompetitionController::class, 'join'])->middleware('throttle:content-writes')->name('competitions.join');
+    Route::post('/competitions/{competition}/requests/{competitionRequest}/approve', [CompetitionController::class, 'approveRequest'])->middleware('throttle:content-writes')->name('competitions.requests.approve');
+    Route::post('/competitions/{competition}/requests/{competitionRequest}/reject', [CompetitionController::class, 'rejectRequest'])->middleware('throttle:content-writes')->name('competitions.requests.reject');
+    Route::post('/competitions/{competition}/group-messages', [CompetitionController::class, 'groupReply'])->middleware('throttle:content-writes')->name('competitions.group.reply');
     Route::post('/competitions/{competition}/close', [CompetitionController::class, 'close'])->middleware('throttle:content-writes')->name('competitions.close');
     Route::delete('/competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
     Route::post('/competitions/requests/{competitionRequest}/messages', [CompetitionController::class, 'reply'])->middleware('throttle:content-writes')->name('competitions.requests.reply');
@@ -61,6 +65,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/linkup', [LinkupController::class, 'store'])->middleware('throttle:content-writes')->name('linkup.store');
     Route::get('/linkup/{linkup}', [LinkupController::class, 'show'])->name('linkup.show');
     Route::post('/linkup/{linkup}/respond', [LinkupController::class, 'respond'])->middleware('throttle:content-writes')->name('linkup.respond');
+    Route::post('/linkup/{linkup}/responses/{response}/approve', [LinkupController::class, 'approveResponse'])->middleware('throttle:content-writes')->name('linkup.responses.approve');
+    Route::post('/linkup/{linkup}/responses/{response}/reject', [LinkupController::class, 'rejectResponse'])->middleware('throttle:content-writes')->name('linkup.responses.reject');
     Route::post('/linkup/{linkup}/close', [LinkupController::class, 'close'])->middleware('throttle:content-writes')->name('linkup.close');
     Route::delete('/linkup/{linkup}', [LinkupController::class, 'destroy'])->name('linkup.destroy');
     Route::post('/linkup/responses/{response}/messages', [LinkupController::class, 'reply'])->middleware('throttle:content-writes')->name('linkup.responses.reply');
@@ -75,6 +81,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/blood/{bloodRequest}/close', [BloodController::class, 'close'])->middleware('throttle:content-writes')->name('blood.close');
     Route::delete('/blood/{bloodRequest}', [BloodController::class, 'destroy'])->name('blood.destroy');
     Route::post('/blood/responses/{response}/messages', [BloodController::class, 'reply'])->middleware('throttle:content-writes')->name('blood.responses.reply');
+
+    // Direct messages
+    Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/{user}', [MessageController::class, 'show'])->name('messages.show');
+    Route::post('/messages/{user}', [MessageController::class, 'store'])->middleware('throttle:content-writes')->name('messages.store');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
@@ -94,6 +105,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::post('/users/{user}/toggle-ban', [AdminController::class, 'toggleBan'])->name('toggleBan');
+        Route::post('/users/{user}/club-admin', [AdminController::class, 'assignClubAdmin'])->name('users.clubAdmin');
         Route::delete('/reports/{report}', [AdminController::class, 'resolveReport'])->name('reports.resolve');
         Route::post('/reports/{report}/dismiss', [AdminController::class, 'dismissReport'])->name('reports.dismiss');
     });

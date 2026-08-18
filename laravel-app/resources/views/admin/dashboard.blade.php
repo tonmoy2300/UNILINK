@@ -65,12 +65,31 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     @unless ($user->id === auth()->id())
-                                        <form action="{{ route('admin.toggleBan', $user) }}" method="POST" style="display: inline;">
-                                            @csrf
-                                            <button type="submit" class="text-sm font-semibold {{ ! $user->is_active ? 'text-green-600 hover:text-green-800' : 'text-red-600 hover:text-red-800' }}">
-                                                {{ ! $user->is_active ? 'Unban' : 'Ban' }}
-                                            </button>
-                                        </form>
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <form action="{{ route('admin.toggleBan', $user) }}" method="POST" style="display: inline;">
+                                                @csrf
+                                                <button type="submit" class="text-sm font-semibold {{ ! $user->is_active ? 'text-green-600 hover:text-green-800' : 'text-red-600 hover:text-red-800' }}">
+                                                    {{ ! $user->is_active ? 'Unban' : 'Ban' }}
+                                                </button>
+                                            </form>
+
+                                            @if (($clubs ?? collect())->isNotEmpty())
+                                                <form action="{{ route('admin.users.clubAdmin', $user) }}" method="POST" class="flex items-center gap-1">
+                                                    @csrf
+                                                    <select name="club_id" class="field text-xs py-1" required>
+                                                        <option value="">Club&hellip;</option>
+                                                        @foreach ($clubs as $clubId => $clubName)
+                                                            <option value="{{ $clubId }}">{{ $clubName }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <select name="role" class="field text-xs py-1" required>
+                                                        <option value="admin">Admin</option>
+                                                        <option value="manager">Manager</option>
+                                                    </select>
+                                                    <button type="submit" class="text-sm font-semibold text-blue-600 hover:text-blue-800">Set</button>
+                                                </form>
+                                            @endif
+                                        </div>
                                     @endunless
                                 </td>
                             </tr>
@@ -104,6 +123,8 @@
                                 {{ $report->reportable->name }}
                             @elseif ($report->reportable_type === 'user' && $report->reportable)
                                 {{ $report->reportable->name }} ({{ $report->reportable->email }})
+                            @elseif ($report->reportable_type === 'linkup' && $report->reportable)
+                                {{ $report->reportable->title }} &mdash; {{ Str::limit($report->reportable->description, 150) }}
                             @else
                                 Content no longer exists
                             @endif
