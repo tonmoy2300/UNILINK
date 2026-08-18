@@ -1,11 +1,11 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Request Blood - UNILINK')
 
 @section('content')
 <div class="py-12">
     <div class="max-w-2xl mx-auto px-4">
-        <h1 class="page-title mb-4 text-brutalPink">Blood Donation Request</h1>
+        <h1 class="page-title mb-4 text-coral-400">Blood Donation Request</h1>
         <p class="text-ink-600 mb-8">Your information will be kept private and only shared with donors who offer help.</p>
 
         <div class="card p-8">
@@ -13,7 +13,7 @@
                 @csrf
 
                 <div>
-                    <label for="blood_group" class="block text-sm font-medium text-ink-700 mb-2">Blood Group Needed</label>
+                    <label for="blood_group" class="block text-sm font-display font-semibold text-title mb-2">Blood Group Needed</label>
                     <select
                         id="blood_group"
                         name="blood_group"
@@ -36,7 +36,7 @@
                 </div>
 
                 <div>
-                    <label for="urgency" class="block text-sm font-medium text-ink-700 mb-2">Urgency Level</label>
+                    <label for="urgency" class="block text-sm font-display font-semibold text-title mb-2">Urgency Level</label>
                     <select
                         id="urgency"
                         name="urgency"
@@ -53,7 +53,7 @@
                 </div>
 
                 <div>
-                    <label for="reason" class="block text-sm font-medium text-ink-700 mb-2">Reason / Additional Details</label>
+                    <label for="reason" class="block text-sm font-display font-semibold text-title mb-2">Reason / Additional Details</label>
                     <textarea
                         id="reason"
                         name="reason"
@@ -64,7 +64,7 @@
                     >{{ old('reason') }}</textarea>
                 </div>
 
-                <div class="rounded-xl border border-ink-200 bg-brass-50 p-4">
+                <div class="rounded-xl border border-ink-200 bg-blue-50 p-4">
                     <p class="text-sm text-ink-700">
                         <strong>Privacy protection:</strong> Your contact information will only be revealed to donors who agree to help, and only with your explicit consent.
                     </p>

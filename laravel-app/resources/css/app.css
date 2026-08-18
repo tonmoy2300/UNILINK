@@ -1,67 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Cabin:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --color-background: #F9F5F2;
+    --color-cream: #F9F5F2;
+    --color-title: #282825;
+    --color-heading-dark: #0D0C22;
+    --color-body: #52514E;
+    --color-white: #FFFFFF;
+    --color-yellow: #F7CB45;
+    --color-pink: #FF91E7;
+    --color-blue: #91A8ED;
+    --color-green: #22A094;
+    --color-coral: #FF7D59;
+
+    --font-display: "Nunito Sans", Arial, sans-serif;
+    --font-body: "Cabin", Arial, sans-serif;
+
+    --shadow-brutal-sm: 2px 2px 0 0 var(--color-title);
+    --shadow-brutal: 3px 3px 0 0 var(--color-title);
+    --shadow-brutal-lg: 6px 6px 0 0 var(--color-title);
+
+    --ease-brutal: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @layer base {
-    body {
-        @apply bg-ink-50 text-ink-900;
-    }
-    h1, h2, h3 {
-        @apply font-display font-bold;
-    }
-    * {
+    html {
         scroll-behavior: smooth;
     }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-body);
+        font-family: var(--font-body);
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--color-heading-dark);
+    }
+
+    a {
+        color: inherit;
+    }
+
     [x-cloak] {
         display: none !important;
+    }
+
+    /* Visible, accessible focus states on every interactive element */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 3px solid var(--color-title);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+        }
     }
 }
 
 @layer components {
-    /* Buttons: soft, pill-shaped, gentle lift on hover — the one brutalist
-       accent (a small hard shadow) only appears on the primary variant. */
+    /* ---------------------------------------------------------------
+       Buttons — thick black border, hard offset "sticker" shadow that
+       expands and lifts on hover. Yellow by default, pink on hover.
+       ------------------------------------------------------------- */
     .btn {
-        @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass-500;
+        @apply inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-ink px-6 font-display font-bold text-title transition-all ease-out;
+        min-height: 48px;
+        box-shadow: var(--shadow-brutal-sm);
+        transition-duration: 220ms;
+        transition-timing-function: var(--ease-brutal);
     }
     .btn-block {
         @apply flex w-full;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .btn:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-brutal-lg);
+        }
+        .btn:active {
+            transform: translate(0, 0);
+            box-shadow: var(--shadow-brutal-sm);
+        }
+    }
+
     .btn-primary {
-        @apply btn border-2 border-ink-900 bg-brass-500 text-white shadow-brutal-sm hover:bg-brass-600 hover:shadow-brutal;
+        @apply btn bg-yellow-500 hover:bg-pink-400;
     }
     .btn-accent {
-        @apply btn bg-brutalPink text-white shadow-soft hover:bg-brutalPink-600 hover:shadow-soft-lg;
+        @apply btn bg-pink-400 hover:bg-yellow-500;
     }
+    .btn-blue {
+        @apply btn bg-blue-400 hover:bg-yellow-500;
+    }
+    .btn-green {
+        @apply btn bg-green-400 text-white hover:bg-yellow-500 hover:text-title;
+    }
+
+    /* Secondary action: bold text link, no fill or border, arrow nudges right */
     .btn-outline {
-        @apply btn border border-ink-200 bg-white text-ink-800 shadow-soft-sm hover:border-brass-400 hover:text-brass-600 hover:shadow-soft;
+        @apply inline-flex items-center gap-1 border-0 bg-transparent px-1 font-display font-bold text-title shadow-none;
+        min-height: 44px;
     }
+    .btn-outline::after {
+        content: '\2192';
+        display: inline-block;
+        transition: transform 200ms var(--ease-brutal);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .btn-outline:hover::after {
+            transform: translateX(4px);
+        }
+    }
+    .btn-outline:hover {
+        color: var(--color-coral);
+    }
+
     .btn-danger {
-        @apply btn bg-red-500 text-white shadow-soft hover:bg-red-600 hover:shadow-soft-lg;
+        @apply btn bg-coral-400 text-white hover:bg-coral-600;
     }
 
+    /* ---------------------------------------------------------------
+       Cards
+       ------------------------------------------------------------- */
     .card {
-        @apply rounded-2xl border border-ink-200 bg-white shadow-soft transition-shadow duration-200 hover:shadow-soft-lg;
+        @apply rounded-xl2 border-2 border-ink bg-white p-6 transition-all ease-out;
+        box-shadow: var(--shadow-brutal);
+        transition-duration: 220ms;
+        transition-timing-function: var(--ease-brutal);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-brutal-lg);
+        }
     }
 
+    /* ---------------------------------------------------------------
+       Pills / badges
+       ------------------------------------------------------------- */
     .pill {
-        @apply inline-flex items-center rounded-full border border-ink-200 bg-white px-2.5 py-1 text-xs font-semibold text-ink-700;
+        @apply inline-flex items-center rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold text-title;
     }
     .pill-brand {
-        @apply pill bg-brass-50 text-brass-700 border-brass-200;
+        @apply pill bg-yellow-100 text-ink-800 border-yellow-500;
     }
     .pill-accent {
-        @apply pill bg-brutalPink-50 text-brutalPink-600 border-brutalPink-100;
+        @apply pill bg-pink-100 text-ink-800 border-pink-400;
     }
 
     .page-title {
-        @apply font-display text-3xl md:text-4xl font-bold tracking-tight text-ink-900;
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--color-heading-dark);
+        @apply text-3xl md:text-4xl tracking-tight;
     }
 
     .avatar-mono {
-        @apply flex items-center justify-center rounded-full bg-gradient-to-br from-brass-500 to-brutalPink font-display font-bold text-white;
+        @apply flex items-center justify-center rounded-full border-2 border-ink bg-yellow-500 font-display font-extrabold text-title;
     }
 
+    /* Inputs */
     .field {
-        @apply w-full rounded-xl border border-ink-200 text-ink-900 shadow-soft-sm transition-colors duration-150 focus:border-brass-500 focus:ring-brass-500;
+        @apply w-full rounded-xl border-2 border-ink bg-white font-body text-title transition-all duration-150;
+    }
+    .field:focus {
+        box-shadow: var(--shadow-brutal-sm);
+        outline: none;
+        border-color: var(--color-title);
     }
 }

@@ -10,20 +10,20 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-ink-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-ink-50">
+    <body class="font-sans text-title antialiased">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-cream">
             <div>
                 <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-ink-900" />
+                    <x-application-logo class="w-20 h-20 text-title" />
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white border border-ink-200 shadow-soft-lg rounded-2xl overflow-hidden">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white border-2 border-ink shadow-brutal rounded-xl2 overflow-hidden">
                 {{ $slot }}
             </div>
         </div>

@@ -1,9 +1,9 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <div class="mb-4 flex items-center justify-center">
-        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft-sm hover:bg-brass-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
+        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft-sm hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
             {{ __('Continue with Google') }}
         </a>
     </div>
@@ -42,7 +42,7 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-ink-300 text-brass-500 focus:ring-brass-500" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-ink-300 text-blue-500 focus:ring-blue-500" name="remember">
                 <span class="ms-2 text-sm text-ink-600">{{ __('Remember me') }}</span>
             </label>
         </div>

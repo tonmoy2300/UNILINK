@@ -12,60 +12,104 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"Inter"', ...defaultTheme.fontFamily.sans],
-                display: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                sans: ['"Cabin"', ...defaultTheme.fontFamily.sans],
+                body: ['"Cabin"', ...defaultTheme.fontFamily.sans],
+                display: ['"Nunito Sans"', ...defaultTheme.fontFamily.sans],
             },
             colors: {
-                // Neutral scale (text, borders, backgrounds) — soft violet-tinted grays
+                // Flat brand tokens (kristi.digital-inspired neo-brutalist palette)
+                cream: '#F9F5F2',
+                title: '#282825',
+                heading: '#0D0C22',
+                body: '#52514E',
+
+                // Neutral scale — near-black/gray, derived from title/body/cream.
+                // Replaces the old violet-tinted "ink" scale; the token name is kept
+                // so existing markup restyles automatically, but no purple remains.
                 ink: {
-                    50: '#FAFAFC',
-                    100: '#F2F1F8',
-                    200: '#E4E2F0',
-                    300: '#C9C4DC',
-                    400: '#9992B5',
-                    500: '#6F6791',
-                    600: '#544C74',
-                    700: '#3D3659',
-                    800: '#2A2440',
-                    900: '#1A1530',
+                    DEFAULT: '#282825',
+                    50: '#FAF8F6',
+                    100: '#F2EEEA',
+                    200: '#E3DDD6',
+                    300: '#C9C1B8',
+                    400: '#9C948B',
+                    500: '#7A736C',
+                    600: '#52514E',
+                    700: '#3D3C3A',
+                    800: '#282825',
+                    900: '#0D0C22',
                 },
-                // Primary accent — indigo/violet
-                brass: {
-                    50: '#F5F3FF',
-                    100: '#EDE9FE',
-                    200: '#DDD6FE',
-                    300: '#C4B5FD',
-                    400: '#8B7CF6',
-                    500: '#6C5CE7',
-                    600: '#5B4BD6',
-                    700: '#4C3FB0',
+
+                // Sticker accent colors
+                yellow: {
+                    DEFAULT: '#F7CB45',
+                    50: '#FEFAED',
+                    100: '#FDF3D2',
+                    200: '#FBE7A5',
+                    300: '#F9DB78',
+                    400: '#F8D262',
+                    500: '#F7CB45',
+                    600: '#E0B32E',
+                    700: '#B98F20',
                 },
-                // Secondary accent — warm coral
-                brutalPink: {
-                    DEFAULT: '#FF6B5B',
-                    50: '#FFF1EE',
-                    100: '#FFE1DB',
-                    400: '#FF8A78',
-                    500: '#FF6B5B',
-                    600: '#F04B3A',
+                pink: {
+                    DEFAULT: '#FF91E7',
+                    50: '#FFF3FC',
+                    100: '#FFE1FA',
+                    200: '#FFC7F5',
+                    300: '#FFA9EF',
+                    400: '#FF91E7',
+                    500: '#FF6FDD',
+                    600: '#F04BC9',
+                    700: '#C22FA0',
                 },
-                // Tertiary accent — teal, for status variety (distinct from the violet primary)
-                brutalBlue: {
-                    DEFAULT: '#14B8A6',
-                    50: '#F0FDFA',
-                    100: '#CCFBF1',
-                    400: '#2DD4BF',
-                    500: '#14B8A6',
+                blue: {
+                    DEFAULT: '#91A8ED',
+                    50: '#F1F4FD',
+                    100: '#E1E8FB',
+                    200: '#C3D0F7',
+                    300: '#A5B9F1',
+                    400: '#91A8ED',
+                    500: '#7089E0',
+                    600: '#4F6BD1',
+                    700: '#3B52A8',
+                },
+                green: {
+                    DEFAULT: '#22A094',
+                    50: '#E8F8F6',
+                    100: '#C7EEE9',
+                    200: '#96DDD3',
+                    300: '#5FC7BA',
+                    400: '#34B3A5',
+                    500: '#22A094',
+                    600: '#1B8175',
+                    700: '#15645C',
+                },
+                coral: {
+                    DEFAULT: '#FF7D59',
+                    50: '#FFF1EC',
+                    100: '#FFDDD0',
+                    200: '#FFBBA1',
+                    300: '#FF9C79',
+                    400: '#FF7D59',
+                    500: '#F2603A',
+                    600: '#DA4A24',
+                    700: '#B03A1C',
                 },
             },
+            borderRadius: {
+                xl2: '20px',
+            },
             boxShadow: {
-                // Soft layered shadows — the primary shadow language now
-                soft: '0 1px 2px rgba(26,21,48,0.04), 0 4px 12px rgba(26,21,48,0.08)',
-                'soft-lg': '0 4px 8px rgba(26,21,48,0.06), 0 16px 32px rgba(26,21,48,0.12)',
-                'soft-sm': '0 1px 2px rgba(26,21,48,0.06)',
-                // Hard offset shadow — kept only as a deliberate, sparing neo-brutalist accent
-                brutal: '3px 3px 0 0 #1A1530',
-                'brutal-sm': '2px 2px 0 0 #1A1530',
+                // Hard offset "sticker" shadow — the primary shadow language.
+                brutal: '3px 3px 0 0 #282825',
+                'brutal-lg': '6px 6px 0 0 #282825',
+                'brutal-sm': '2px 2px 0 0 #282825',
+                // Kept as thin aliases so any leftover soft-shadow utility class
+                // still renders using the ink border color instead of purple.
+                soft: '0 1px 2px rgba(40,40,37,0.06), 0 4px 12px rgba(40,40,37,0.10)',
+                'soft-lg': '0 4px 8px rgba(40,40,37,0.08), 0 16px 32px rgba(40,40,37,0.14)',
+                'soft-sm': '0 1px 2px rgba(40,40,37,0.08)',
             },
         },
     },

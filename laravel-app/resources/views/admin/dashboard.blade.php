@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Admin Dashboard - UNILINK')
 
@@ -29,10 +29,10 @@
 
         <!-- Navigation Tabs -->
         <div class="flex space-x-4 mb-8 border-b border-ink-200">
-            <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 border-b-2 {{ request('tab') !== 'flagged' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
+            <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 border-b-2 {{ request('tab') !== 'flagged' ? 'border-blue-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Users
             </a>
-            <a href="{{ route('admin.dashboard', ['tab' => 'flagged']) }}" class="px-4 py-2 border-b-2 {{ request('tab') === 'flagged' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
+            <a href="{{ route('admin.dashboard', ['tab' => 'flagged']) }}" class="px-4 py-2 border-b-2 {{ request('tab') === 'flagged' ? 'border-blue-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Flagged Content
             </a>
         </div>
@@ -52,13 +52,13 @@
                     </thead>
                     <tbody>
                         @forelse ($users as $user)
-                            <tr class="border-t border-ink-200 hover:bg-brass-50">
+                            <tr class="border-t border-ink-200 hover:bg-blue-50">
                                 <td class="px-6 py-4">{{ $user->name }}{{ $user->is_admin ? ' (Admin)' : '' }}</td>
                                 <td class="px-6 py-4 text-sm text-ink-600">{{ $user->email }}</td>
                                 <td class="px-6 py-4 text-sm text-ink-600">{{ $user->created_at->format('M d, Y') }}</td>
                                 <td class="px-6 py-4">
                                     @if (! $user->is_active)
-                                        <span class="pill bg-red-50 text-red-600 border border-red-100">Banned</span>
+                                        <span class="pill bg-coral-100 text-coral-700 border-2 border-ink">Banned</span>
                                     @else
                                         <span class="pill bg-green-50 text-green-600 border border-green-100">Active</span>
                                     @endif
@@ -95,7 +95,7 @@
                                 <h3 class="font-bold text-ink-900">Reported {{ ucfirst($report->reportable_type) }}</h3>
                                 <p class="text-sm text-ink-600">Reported by {{ $report->reporter->name }} &middot; {{ $report->created_at->diffForHumans() }}</p>
                             </div>
-                            <span class="pill bg-brutalPink-50 text-brutalPink-600 border border-brutalPink-100">{{ $report->reason }}</span>
+                            <span class="pill bg-pink-100 text-coral-700 border-2 border-ink">{{ $report->reason }}</span>
                         </div>
                         <p class="text-ink-700 mb-4">
                             @if ($report->reportable_type === 'post' && $report->reportable)

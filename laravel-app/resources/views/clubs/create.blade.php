@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Create Club - UNILINK')
 
@@ -12,7 +12,7 @@
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-medium text-ink-700 mb-2">Club Name</label>
+                    <label for="name" class="block text-sm font-display font-semibold text-title mb-2">Club Name</label>
                     <input
                         type="text"
                         id="name"
@@ -27,7 +27,7 @@
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-medium text-ink-700 mb-2">Description</label>
+                    <label for="description" class="block text-sm font-display font-semibold text-title mb-2">Description</label>
                     <textarea
                         id="description"
                         name="description"
@@ -41,7 +41,7 @@
                 </div>
 
                 <div>
-                    <label for="category" class="block text-sm font-medium text-ink-700 mb-2">Category</label>
+                    <label for="category" class="block text-sm font-display font-semibold text-title mb-2">Category</label>
                     <input
                         type="text"
                         id="category"
@@ -53,7 +53,7 @@
                 </div>
 
                 <div>
-                    <label for="cover_image" class="block text-sm font-medium text-ink-700 mb-2">Cover Image (optional)</label>
+                    <label for="cover_image" class="block text-sm font-display font-semibold text-title mb-2">Cover Image (optional)</label>
                     <input type="file" id="cover_image" name="cover_image" accept="image/png,image/jpeg,image/webp" class="w-full text-sm">
                     @error('cover_image')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <input type="checkbox" id="is_public" name="is_public" value="1" checked class="rounded border-ink-300 text-brass-500 focus:ring-brass-500">
+                    <input type="checkbox" id="is_public" name="is_public" value="1" checked class="rounded border-ink-300 text-blue-500 focus:ring-blue-500">
                     <label for="is_public" class="text-sm text-ink-700">Anyone can join without approval</label>
                 </div>
 

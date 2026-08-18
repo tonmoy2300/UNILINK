@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $linkup->title . ' - UNILINK')
 
@@ -10,7 +10,7 @@
                 <img src="{{ $linkup->user->profile_photo_url }}" alt="{{ $linkup->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
                 <div>
                     <h4 class="font-semibold text-ink-900">{{ $linkup->user->name }}</h4>
-                    <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">{{ ucfirst(str_replace('_', ' ', $linkup->category)) }}</span>
+                    <span class="pill bg-green-100 text-green-700 border-2 border-ink">{{ ucfirst(str_replace('_', ' ', $linkup->category)) }}</span>
                 </div>
             </div>
             <h1 class="text-2xl font-display font-extrabold tracking-tight text-ink-900 mb-2">{{ $linkup->title }}</h1>
@@ -41,7 +41,7 @@
                                 <img src="{{ $response->user->profile_photo_url }}" alt="{{ $response->user->name }}" class="w-8 h-8 rounded-full border border-ink-200">
                                 <div>
                                     <p class="font-semibold text-sm">{{ $response->user->name }}</p>
-                                    <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) — {{ $response->message }} @endif</p>
+                                    <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) â€” {{ $response->message }} @endif</p>
                                 </div>
                             </div>
                             @if ($response->isVisibleTo(auth()->user()))

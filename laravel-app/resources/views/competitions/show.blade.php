@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $competition->name . ' - UNILINK')
 
@@ -10,9 +10,9 @@
                 <h1 class="page-title">{{ $competition->name }}</h1>
                 <div class="flex items-center gap-3">
                     @if ($competition->status !== 'open')
-                        <span class="pill bg-red-50 text-red-600 border border-red-100">Closed</span>
+                        <span class="pill bg-coral-100 text-coral-700 border-2 border-ink">Closed</span>
                     @else
-                        <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">Open</span>
+                        <span class="pill bg-green-100 text-green-700 border-2 border-ink">Open</span>
                     @endif
                     @can('delete', $competition)
                         <form action="{{ route('competitions.destroy', $competition) }}" method="POST" onsubmit="return confirm('Delete this competition?')">

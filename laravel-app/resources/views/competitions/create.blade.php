@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Host a Competition - UNILINK')
 
@@ -12,32 +12,32 @@
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-medium text-ink-700 mb-2">Competition Name</label>
+                    <label for="name" class="block text-sm font-display font-semibold text-title mb-2">Competition Name</label>
                     <input type="text" id="name" name="name" value="{{ old('name') }}" class="field" required>
                     @error('name')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-medium text-ink-700 mb-2">Description</label>
+                    <label for="description" class="block text-sm font-display font-semibold text-title mb-2">Description</label>
                     <textarea id="description" name="description" rows="4" class="field">{{ old('description') }}</textarea>
                     @error('description')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="date" class="block text-sm font-medium text-ink-700 mb-2">Date</label>
+                        <label for="date" class="block text-sm font-display font-semibold text-title mb-2">Date</label>
                         <input type="date" id="date" name="date" value="{{ old('date') }}" class="field">
                         @error('date')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="max_participants" class="block text-sm font-medium text-ink-700 mb-2">Max Participants</label>
+                        <label for="max_participants" class="block text-sm font-display font-semibold text-title mb-2">Max Participants</label>
                         <input type="number" id="max_participants" name="max_participants" value="{{ old('max_participants') }}" class="field">
                         @error('max_participants')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
                 </div>
 
                 <div>
-                    <label for="prize_pool" class="block text-sm font-medium text-ink-700 mb-2">Prize (Optional)</label>
+                    <label for="prize_pool" class="block text-sm font-display font-semibold text-title mb-2">Prize (Optional)</label>
                     <input type="text" id="prize_pool" name="prize_pool" value="{{ old('prize_pool') }}" placeholder="e.g., $500 + Trophies" class="field">
                     @error('prize_pool')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>

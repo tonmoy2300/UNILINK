@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Competitions - UNILINK')
 
@@ -18,9 +18,9 @@
                     <div class="flex justify-between items-start mb-2">
                         <h3 class="text-xl font-bold text-ink-900">{{ $competition->name }}</h3>
                         @if ($competition->status !== 'open')
-                            <span class="pill bg-red-50 text-red-600 border border-red-100 shrink-0">Closed</span>
+                            <span class="pill bg-coral-100 text-coral-700 border-2 border-ink shrink-0">Closed</span>
                         @else
-                            <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100 shrink-0">Open</span>
+                            <span class="pill bg-green-100 text-green-700 border-2 border-ink shrink-0">Open</span>
                         @endif
                     </div>
                     <p class="text-ink-600 text-sm mb-4">{{ Str::limit($competition->description, 100) }}</p>
