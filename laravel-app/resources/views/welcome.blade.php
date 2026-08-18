@@ -12,11 +12,11 @@
 </head>
 <body class="min-h-screen bg-ink-50 font-sans text-ink-800 antialiased">
 
-    <nav class="border-b-2 border-ink-900 bg-white">
+    <nav class="border-b border-ink-200 bg-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <div class="flex items-center gap-2">
-                <div class="flex h-9 w-9 items-center justify-center rounded-none border-2 border-ink-900 bg-ink-900 font-display font-bold text-brass-400">UL</div>
-                <span class="font-display text-lg font-extrabold uppercase tracking-tight text-ink-900">UniLink</span>
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brass-500 to-brutalPink font-display font-bold text-white shadow-soft">UL</div>
+                <span class="font-display text-lg font-extrabold tracking-tight text-ink-900">UniLink</span>
             </div>
             <div class="flex items-center gap-3 text-sm">
                 @auth
@@ -31,10 +31,10 @@
         </div>
     </nav>
 
-    <header class="border-b-2 border-ink-900 bg-brass-400">
+    <header class="border-b border-ink-200 bg-gradient-to-br from-brass-50 via-white to-brutalPink-50">
         <div class="mx-auto max-w-4xl px-6 py-20 text-center">
             <span class="pill-accent">For BUBT students</span>
-            <h1 class="mt-4 font-display text-4xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-6xl">
+            <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
                 One place to find your people on campus
             </h1>
             <p class="mx-auto mt-4 max-w-2xl text-lg font-medium text-ink-800">
@@ -56,38 +56,38 @@
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div class="card p-6">
                 <div class="pill-brand mb-4">Feed</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Campus feed</h3>
+                <h3 class="text-lg font-bold text-ink-900">Campus feed</h3>
                 <p class="mt-2 text-sm text-ink-600">Post updates, react and comment on what's happening around campus.</p>
             </div>
             <div class="card p-6">
                 <div class="pill-brand mb-4">Clubs</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Clubs & communities</h3>
+                <h3 class="text-lg font-bold text-ink-900">Clubs & communities</h3>
                 <p class="mt-2 text-sm text-ink-600">Join clubs, request membership and keep up with club events and posts.</p>
             </div>
             <div class="card p-6">
                 <div class="pill-brand mb-4">LinkUp</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Study groups & hangouts</h3>
+                <h3 class="text-lg font-bold text-ink-900">Study groups & hangouts</h3>
                 <p class="mt-2 text-sm text-ink-600">Post a request to find study partners, teammates or hangout buddies.</p>
             </div>
             <div class="card p-6">
                 <div class="pill-brand mb-4">Blood</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Blood donor network</h3>
+                <h3 class="text-lg font-bold text-ink-900">Blood donor network</h3>
                 <p class="mt-2 text-sm text-ink-600">Request or respond to urgent blood donation needs on campus.</p>
             </div>
             <div class="card p-6">
                 <div class="pill-brand mb-4">Competitions</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Competitions & events</h3>
+                <h3 class="text-lg font-bold text-ink-900">Competitions & events</h3>
                 <p class="mt-2 text-sm text-ink-600">Host competitions, take applications and track who's joining.</p>
             </div>
             <div class="card p-6">
                 <div class="pill-brand mb-4">Profile</div>
-                <h3 class="text-lg font-bold uppercase text-ink-900">Your profile</h3>
+                <h3 class="text-lg font-bold text-ink-900">Your profile</h3>
                 <p class="mt-2 text-sm text-ink-600">Show your department, batch, interests and activity across UniLink.</p>
             </div>
         </div>
     </main>
 
-    <footer class="border-t-2 border-ink-900 bg-ink-900 py-8 text-center text-sm font-bold uppercase tracking-wide text-brass-400">
+    <footer class="border-t border-ink-200 bg-ink-900 py-8 text-center text-sm font-semibold tracking-wide text-brass-300">
         &copy; {{ date('Y') }} UniLink
     </footer>
 

@@ -1,6 +1,6 @@
 <section>
     <header>
-        <h2 class="font-display font-extrabold uppercase tracking-tight text-lg text-ink-900">
+        <h2 class="font-display font-extrabold tracking-tight text-lg text-ink-900">
             {{ __('Profile Information') }}
         </h2>
 
@@ -18,7 +18,7 @@
         @method('patch')
 
         <div class="flex items-center gap-4">
-            <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-16 h-16 rounded-full object-cover border-2 border-ink-900">
+            <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-16 h-16 rounded-full object-cover border border-ink-200">
             <div class="flex-1">
                 <x-input-label for="profile_photo" :value="__('Profile Photo')" />
                 <input id="profile_photo" name="profile_photo" type="file" accept="image/png,image/jpeg,image/webp" class="mt-1 block w-full text-sm" />
@@ -46,7 +46,7 @@
 
         <div>
             <x-input-label for="bio" :value="__('Bio')" />
-            <textarea id="bio" name="bio" rows="3" class="mt-1 block w-full border-2 border-ink-900 focus:border-ink-900 focus:ring-brass-400 rounded-none shadow-brutal-sm">{{ old('bio', $user->bio) }}</textarea>
+            <textarea id="bio" name="bio" rows="3" class="field mt-1">{{ old('bio', $user->bio) }}</textarea>
             <x-input-error class="mt-2" :messages="$errors->get('bio')" />
         </div>
 
@@ -68,7 +68,7 @@
             </div>
             <div>
                 <x-input-label for="blood_group" :value="__('Blood Group')" />
-                <select id="blood_group" name="blood_group" class="mt-1 block w-full border-2 border-ink-900 focus:border-ink-900 focus:ring-brass-400 rounded-none shadow-brutal-sm">
+                <select id="blood_group" name="blood_group" class="field mt-1">
                     <option value="">-</option>
                     @foreach (['O+','O-','A+','A-','B+','B-','AB+','AB-'] as $group)
                         <option value="{{ $group }}" @selected(old('blood_group', $user->blood_group) === $group)>{{ $group }}</option>
@@ -88,7 +88,7 @@
                             type="checkbox"
                             name="interests[]"
                             value="{{ $interest->id }}"
-                            class="rounded-none border-2 border-ink-900"
+                            class="rounded border-ink-300 text-brass-500 focus:ring-brass-500"
                             @checked(in_array($interest->id, $selectedInterests))
                         >
                         {{ $interest->name }}
@@ -103,7 +103,7 @@
                     <p class="text-sm mt-2 text-ink-900">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-ink-600 hover:text-ink-900 rounded-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass-400">
+                        <button form="send-verification" class="underline text-sm text-ink-600 hover:text-ink-900 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass-400">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>

@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-display font-extrabold uppercase tracking-tight text-xl text-ink-900 leading-tight">
+        <h2 class="font-display font-extrabold tracking-tight text-xl text-ink-900 leading-tight">
             {{ __('Profile') }}
         </h2>
     </x-slot>

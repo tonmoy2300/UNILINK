@@ -3,14 +3,14 @@
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <div class="mb-4 flex items-center justify-center">
-        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-none border-2 border-ink-900 bg-white px-4 py-2 text-sm font-bold uppercase text-ink-900 shadow-brutal-sm hover:bg-brass-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
+        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft-sm hover:bg-brass-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
             {{ __('Continue with Google') }}
         </a>
     </div>
 
     <div class="relative mb-6">
         <div class="absolute inset-0 flex items-center" aria-hidden="true">
-            <div class="w-full border-t-2 border-ink-900"></div>
+            <div class="w-full border-t border-ink-200"></div>
         </div>
         <div class="relative flex justify-center text-sm">
             <span class="bg-white px-2 text-ink-600">{{ __('or sign in with email') }}</span>
@@ -42,14 +42,14 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded-none border-2 border-ink-900 text-ink-700 shadow-brutal-sm focus:ring-ink-600" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-ink-300 text-brass-500 focus:ring-brass-500" name="remember">
                 <span class="ms-2 text-sm text-ink-600">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="underline font-medium text-sm text-ink-600 hover:text-ink-900 rounded-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ink-600" href="{{ route('password.request') }}">
+                <a class="underline font-medium text-sm text-ink-600 hover:text-ink-900 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ink-600" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif

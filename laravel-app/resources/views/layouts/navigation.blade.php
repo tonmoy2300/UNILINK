@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="border-b-4 border-ink-900 bg-white">
+<nav x-data="{ open: false }" class="border-b border-ink-200 bg-white">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -43,7 +43,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                     </svg>
                     @if (Auth::user()->unreadNotifications()->count() > 0)
-                        <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ink-900 bg-brass-400 text-xs font-bold text-ink-900">
+                        <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brutalPink text-xs font-bold text-white shadow-soft-sm">
                             {{ Auth::user()->unreadNotifications()->count() }}
                         </span>
                     @endif
@@ -51,7 +51,7 @@
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border-2 border-ink-900 text-sm leading-4 font-bold uppercase rounded-none text-ink-900 bg-white hover:bg-ink-50 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center px-3 py-2 border border-ink-200 text-sm leading-4 font-semibold rounded-full text-ink-900 bg-white shadow-soft-sm hover:bg-ink-50 focus:outline-none transition-colors ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -86,7 +86,7 @@
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-none border-2 border-ink-900 text-ink-900 hover:bg-ink-50 focus:outline-none focus:bg-ink-50 transition duration-150 ease-in-out">
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-full border border-ink-200 text-ink-900 hover:bg-ink-50 focus:outline-none focus:bg-ink-50 transition-colors duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -125,7 +125,7 @@
         </div>
 
         <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t-2 border-ink-900">
+        <div class="pt-4 pb-1 border-t border-ink-200">
             <div class="px-4">
                 <div class="font-bold text-base text-ink-900">{{ Auth::user()->name }}</div>
                 <div class="font-medium text-sm text-ink-600">{{ Auth::user()->email }}</div>

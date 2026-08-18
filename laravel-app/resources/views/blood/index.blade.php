@@ -16,7 +16,7 @@
         </div>
 
         <!-- Active Requests -->
-        <h2 class="mb-6 font-display text-2xl font-extrabold uppercase tracking-tight text-ink-900">Active Requests</h2>
+        <h2 class="mb-6 font-display text-2xl font-extrabold tracking-tight text-ink-900">Active Requests</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             @forelse ($requests as $req)
                 <div class="card border-l-4 border-l-brutalPink p-6">
@@ -25,7 +25,7 @@
                             <h3 class="text-xl font-bold text-brutalPink">{{ $req->blood_group }}</h3>
                             <p class="text-sm text-ink-500">Needed by {{ $req->requester->name }}</p>
                         </div>
-                        <span class="pill {{ $req->urgency === 'Critical' ? 'bg-red-500 text-white' : ($req->urgency === 'High' ? 'bg-brutalPink text-white' : 'bg-brass-400 text-ink-900') }}">
+                        <span class="pill {{ $req->urgency === 'Critical' ? 'bg-red-50 text-red-600 border border-red-100' : ($req->urgency === 'High' ? 'bg-brutalPink-50 text-brutalPink-600 border border-brutalPink-100' : 'bg-brass-50 text-brass-700 border border-brass-200') }}">
                             {{ ucfirst($req->urgency) }} Need
                         </span>
                     </div>
@@ -55,7 +55,7 @@
 
         <!-- My Requests (if logged in) -->
         @if (auth()->check())
-            <h2 class="mb-6 font-display text-2xl font-extrabold uppercase tracking-tight text-ink-900">My Requests</h2>
+            <h2 class="mb-6 font-display text-2xl font-extrabold tracking-tight text-ink-900">My Requests</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 @forelse ($myRequests as $req)
                     <div class="card p-6">

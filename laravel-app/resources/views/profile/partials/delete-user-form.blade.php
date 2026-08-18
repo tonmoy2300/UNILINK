@@ -1,6 +1,6 @@
 <section class="space-y-6">
     <header>
-        <h2 class="font-display font-extrabold uppercase tracking-tight text-lg text-ink-900">
+        <h2 class="font-display font-extrabold tracking-tight text-lg text-ink-900">
             {{ __('Delete Account') }}
         </h2>
 
@@ -19,7 +19,7 @@
             @csrf
             @method('delete')
 
-            <h2 class="font-display font-extrabold uppercase tracking-tight text-lg text-ink-900">
+            <h2 class="font-display font-extrabold tracking-tight text-lg text-ink-900">
                 {{ __('Are you sure you want to delete your account?') }}
             </h2>
 

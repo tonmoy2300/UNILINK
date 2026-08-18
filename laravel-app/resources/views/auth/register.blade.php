@@ -1,13 +1,13 @@
 <x-guest-layout>
     <div class="mb-4 flex items-center justify-center">
-        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-none border-2 border-ink-900 bg-white px-4 py-2 text-sm font-bold uppercase text-ink-900 shadow-brutal-sm hover:bg-brass-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
+        <a href="{{ route('google.redirect') }}" class="inline-flex items-center justify-center rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft-sm hover:bg-brass-50 focus:outline-none focus:ring-2 focus:ring-ink-600 focus:ring-offset-2">
             {{ __('Continue with Google') }}
         </a>
     </div>
 
     <div class="relative mb-6">
         <div class="absolute inset-0 flex items-center" aria-hidden="true">
-            <div class="w-full border-t-2 border-ink-900"></div>
+            <div class="w-full border-t border-ink-200"></div>
         </div>
         <div class="relative flex justify-center text-sm">
             <span class="bg-white px-2 text-ink-600">{{ __('or register with email') }}</span>
@@ -62,7 +62,7 @@
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <a class="underline font-medium text-sm text-ink-600 hover:text-ink-900 rounded-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ink-600" href="{{ route('login') }}">
+            <a class="underline font-medium text-sm text-ink-600 hover:text-ink-900 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ink-600" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

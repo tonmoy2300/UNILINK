@@ -8,7 +8,7 @@
         <!-- Header -->
         <div class="card overflow-hidden mb-8">
             @if ($club->cover_image)
-                <img src="{{ Storage::url($club->cover_image) }}" alt="{{ $club->name }}" class="h-40 w-full object-cover border-b-2 border-ink-900">
+                <img src="{{ Storage::url($club->cover_image) }}" alt="{{ $club->name }}" class="h-40 w-full object-cover border-b border-ink-200">
             @endif
             <div class="p-8">
                 <div class="flex justify-between items-start">
@@ -28,9 +28,9 @@
                                 <button class="btn-danger">Leave Club</button>
                             </form>
                         @elseif ($membership && $membership->status === 'pending')
-                            <span class="pill bg-brass-400 text-ink-900 inline-block">Request Pending</span>
+                            <span class="pill bg-brass-50 text-brass-700 border border-brass-200 inline-block">Request Pending</span>
                         @elseif ($membership && $membership->status === 'rejected')
-                            <span class="pill bg-red-500 text-white inline-block">Request Declined</span>
+                            <span class="pill bg-red-50 text-red-600 border border-red-100 inline-block">Request Declined</span>
                         @else
                             <form action="{{ route('clubs.join', $club) }}" method="POST" class="inline">
                                 @csrf
@@ -53,10 +53,10 @@
 
         @if ($isAdmin && $pendingRequests->isNotEmpty())
             <div class="card p-6 mb-8">
-                <h3 class="text-lg font-bold uppercase mb-4">Pending Join Requests</h3>
+                <h3 class="text-lg font-bold mb-4">Pending Join Requests</h3>
                 <div class="space-y-3">
                     @foreach ($pendingRequests as $request)
-                        <div class="flex justify-between items-center border-b-2 border-ink-900 pb-3">
+                        <div class="flex justify-between items-center border-b border-ink-200 pb-3">
                             <div>
                                 <p class="font-semibold">{{ $request->user->name }}</p>
                                 @if ($request->request_message)
@@ -66,11 +66,11 @@
                             <div class="space-x-2">
                                 <form action="{{ route('clubs.members.approve', [$club, $request]) }}" method="POST" class="inline">
                                     @csrf
-                                    <button class="text-sm bg-green-600 text-white border-2 border-ink-900 font-bold uppercase px-3 py-1 hover:bg-green-500">Approve</button>
+                                    <button class="text-sm bg-green-600 text-white rounded-full font-semibold px-3 py-1 shadow-soft-sm hover:bg-green-500 transition-colors duration-150">Approve</button>
                                 </form>
                                 <form action="{{ route('clubs.members.reject', [$club, $request]) }}" method="POST" class="inline">
                                     @csrf
-                                    <button class="text-sm bg-red-500 text-white border-2 border-ink-900 font-bold uppercase px-3 py-1 hover:bg-red-600">Reject</button>
+                                    <button class="text-sm bg-red-500 text-white rounded-full font-semibold px-3 py-1 shadow-soft-sm hover:bg-red-600 transition-colors duration-150">Reject</button>
                                 </form>
                             </div>
                         </div>
@@ -81,16 +81,16 @@
 
         <!-- Events Section -->
         <div class="card p-6 mb-8">
-            <h3 class="text-lg font-bold uppercase mb-4">Upcoming Events</h3>
+            <h3 class="text-lg font-bold mb-4">Upcoming Events</h3>
 
             @if ($isAdmin)
-                <form action="{{ route('clubs.events.store', $club) }}" method="POST" class="space-y-3 mb-6 border-b-2 border-ink-900 pb-6">
+                <form action="{{ route('clubs.events.store', $club) }}" method="POST" class="space-y-3 mb-6 border-b border-ink-200 pb-6">
                     @csrf
-                    <input type="text" name="title" placeholder="Event title" required class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900">
-                    <textarea name="description" rows="2" placeholder="Description" required class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900"></textarea>
+                    <input type="text" name="title" placeholder="Event title" required class="field">
+                    <textarea name="description" rows="2" placeholder="Description" required class="field"></textarea>
                     <div class="flex gap-3">
-                        <input type="date" name="event_date" class="px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900">
-                        <input type="text" name="location" placeholder="Location" class="flex-1 px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900">
+                        <input type="date" name="event_date" class="field">
+                        <input type="text" name="location" placeholder="Location" class="field flex-1">
                     </div>
                     <button type="submit" class="btn-primary">Add Event</button>
                 </form>
@@ -98,7 +98,7 @@
 
             <div class="space-y-3">
                 @forelse ($events as $event)
-                    <div class="flex justify-between items-start border-b-2 border-ink-900 pb-3 last:border-b-0">
+                    <div class="flex justify-between items-start border-b border-ink-200 pb-3 last:border-b-0">
                         <div>
                             <p class="font-semibold text-ink-900">{{ $event->title }}</p>
                             <p class="text-sm text-ink-600">{{ $event->description }}</p>
@@ -110,7 +110,7 @@
                         @if ($isAdmin)
                             <form action="{{ route('clubs.events.destroy', [$club, $event]) }}" method="POST">
                                 @csrf @method('DELETE')
-                                <button class="text-xs font-bold uppercase text-red-600 hover:text-red-800">Remove</button>
+                                <button class="text-xs font-semibold text-red-600 hover:text-red-800">Remove</button>
                             </form>
                         @endif
                     </div>
@@ -124,12 +124,12 @@
         <div id="posts">
             @if ($is_member)
                 <div class="card p-6 mb-6">
-                    <h3 class="text-lg font-bold uppercase mb-4">Post to Club</h3>
+                    <h3 class="text-lg font-bold mb-4">Post to Club</h3>
                     <form action="{{ route('clubs.storePost', $club) }}" method="POST" class="space-y-4">
                         @csrf
                         <textarea
                             name="content"
-                            class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900"
+                            class="field"
                             rows="3"
                             placeholder="Share something with the club..."
                             required
@@ -137,7 +137,7 @@
                         <div class="flex justify-between items-center">
                             @if ($isAdmin)
                                 <label class="flex items-center gap-2 text-sm text-ink-700">
-                                    <input type="checkbox" name="is_announcement" value="1" class="rounded-none border-2 border-ink-900">
+                                    <input type="checkbox" name="is_announcement" value="1" class="rounded border-ink-300 text-brass-500 focus:ring-brass-500">
                                     Post as announcement (notifies all members)
                                 </label>
                             @else
@@ -156,13 +156,13 @@
                     <div class="card p-6 {{ $post->type === 'announcement' ? 'border-l-4 border-l-brass-400' : '' }}">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-3">
-                                <img src="{{ $post->user->profile_photo_url }}" alt="{{ $post->user->name }}" class="w-10 h-10 rounded-full border-2 border-ink-900">
+                                <img src="{{ $post->user->profile_photo_url }}" alt="{{ $post->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
                                 <div>
                                     <h4 class="font-semibold">{{ $post->user->name }}</h4>
                                     <p class="text-sm text-ink-600">
                                         {{ $post->created_at->diffForHumans() }}
                                         @if ($post->type === 'announcement')
-                                            &middot; <span class="text-ink-900 font-bold uppercase">Announcement</span>
+                                            &middot; <span class="text-brass-700 font-semibold">Announcement</span>
                                         @endif
                                     </p>
                                 </div>
@@ -170,12 +170,12 @@
                             @can('delete', $post)
                                 <form action="{{ route('feed.destroy', $post) }}" method="POST">
                                     @csrf @method('DELETE')
-                                    <button class="text-xs font-bold uppercase text-red-600 hover:text-red-800">Delete</button>
+                                    <button class="text-xs font-semibold text-red-600 hover:text-red-800">Delete</button>
                                 </form>
                             @endcan
                         </div>
                         <p class="text-ink-700">{{ $post->content }}</p>
-                        <div class="flex space-x-4 mt-4 text-sm text-ink-600 border-t-2 border-ink-900 pt-3">
+                        <div class="flex space-x-4 mt-4 text-sm text-ink-600 border-t border-ink-200 pt-3">
                             <span>{{ $post->likes_count ?? 0 }} Likes</span>
                             <span>{{ $post->comments_count ?? 0 }} Comments</span>
                         </div>

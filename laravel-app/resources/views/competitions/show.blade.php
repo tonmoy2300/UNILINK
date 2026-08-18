@@ -10,14 +10,14 @@
                 <h1 class="page-title">{{ $competition->name }}</h1>
                 <div class="flex items-center gap-3">
                     @if ($competition->status !== 'open')
-                        <span class="pill bg-red-500 text-white">Closed</span>
+                        <span class="pill bg-red-50 text-red-600 border border-red-100">Closed</span>
                     @else
-                        <span class="pill bg-brutalBlue text-white">Open</span>
+                        <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">Open</span>
                     @endif
                     @can('delete', $competition)
                         <form action="{{ route('competitions.destroy', $competition) }}" method="POST" onsubmit="return confirm('Delete this competition?')">
                             @csrf @method('DELETE')
-                            <button class="text-sm font-bold uppercase text-red-600 hover:text-red-800">Delete</button>
+                            <button class="text-sm font-semibold text-red-600 hover:text-red-800">Delete</button>
                         </form>
                     @endcan
                 </div>
@@ -39,17 +39,17 @@
             @if ($isOrganizer && $competition->status === 'open')
                 <form action="{{ route('competitions.close', $competition) }}" method="POST" class="mt-4">
                     @csrf
-                    <button class="text-sm font-bold uppercase text-red-600 hover:text-red-800">Close registration</button>
+                    <button class="text-sm font-semibold text-red-600 hover:text-red-800">Close registration</button>
                 </form>
             @endif
         </div>
 
         @if ($isOrganizer)
             <div class="card p-6">
-                <h3 class="text-lg font-bold uppercase text-ink-900 mb-4">Applicants ({{ $requests->count() }})</h3>
+                <h3 class="text-lg font-bold text-ink-900 mb-4">Applicants ({{ $requests->count() }})</h3>
                 <div class="space-y-3">
                     @forelse ($requests as $req)
-                        <div class="border-t-2 border-ink-900 pt-3">
+                        <div class="border-t border-ink-200 pt-3">
                             <p class="font-semibold text-sm">{{ $req->user->name }}</p>
                             @if ($req->message)
                                 <p class="text-sm text-ink-600">{{ $req->message }}</p>
@@ -67,10 +67,10 @@
                 @elseif ($competition->status !== 'open')
                     <p class="text-sm text-ink-600">Registration for this competition is closed.</p>
                 @else
-                    <h3 class="text-lg font-bold uppercase text-ink-900 mb-4">Apply to Participate</h3>
+                    <h3 class="text-lg font-bold text-ink-900 mb-4">Apply to Participate</h3>
                     <form action="{{ route('competitions.join', $competition) }}" method="POST" class="space-y-4">
                         @csrf
-                        <textarea name="message" rows="2" placeholder="Optional message to the organizer..." class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900"></textarea>
+                        <textarea name="message" rows="2" placeholder="Optional message to the organizer..." class="field"></textarea>
                         <button type="submit" class="btn-primary">Apply</button>
                     </form>
                 @endif

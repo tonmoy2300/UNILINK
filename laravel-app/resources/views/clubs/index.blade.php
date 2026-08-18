@@ -34,10 +34,10 @@
         <!-- Clubs Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse ($clubs as $club)
-                <div class="card flex flex-col overflow-hidden transition hover:shadow-brutal-lg">
-                    <div class="flex items-center gap-4 border-b-2 border-ink-900 p-5">
+                <div class="card flex flex-col overflow-hidden transition hover:shadow-soft-lg">
+                    <div class="flex items-center gap-4 border-b border-ink-200 p-5">
                         @if ($club->cover_image)
-                            <img src="{{ Storage::url($club->cover_image) }}" alt="{{ $club->name }}" class="h-12 w-12 rounded-none border-2 border-ink-900 object-cover">
+                            <img src="{{ Storage::url($club->cover_image) }}" alt="{{ $club->name }}" class="h-12 w-12 rounded-xl border border-ink-200 object-cover">
                         @else
                             <div class="avatar-mono h-12 w-12 shrink-0 text-lg">{{ Str::of($club->name)->substr(0, 2)->upper() }}</div>
                         @endif

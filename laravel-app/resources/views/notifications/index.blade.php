@@ -9,7 +9,7 @@
             <h1 class="page-title">Notifications</h1>
             <form action="{{ route('notifications.readAll') }}" method="POST">
                 @csrf
-                <button type="submit" class="text-sm font-bold uppercase text-ink-700 hover:text-ink-900">Mark all as read</button>
+                <button type="submit" class="text-sm font-semibold text-ink-700 hover:text-ink-900">Mark all as read</button>
             </form>
         </div>
 
@@ -19,7 +19,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             @unless ($notification->read_at)
-                                <span class="pill bg-brutalPink text-white">New</span>
+                                <span class="pill-accent">New</span>
                             @endunless
                             <a href="{{ $notification->data['url'] ?? '#' }}" class="text-ink-900 hover:text-ink-700">
                                 {{ $notification->data['message'] ?? 'Notification' }}

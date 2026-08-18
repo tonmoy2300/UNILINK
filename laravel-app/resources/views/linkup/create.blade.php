@@ -12,14 +12,14 @@
                 @csrf
 
                 <div>
-                    <label for="title" class="block text-sm font-bold uppercase text-ink-700 mb-2">Title</label>
+                    <label for="title" class="block text-sm font-medium text-ink-700 mb-2">Title</label>
                     <input
                         type="text"
                         id="title"
                         name="title"
                         value="{{ old('title') }}"
                         placeholder="e.g., Study group for finals"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-brass-400"
+                        class="field"
                         required
                     >
                     @error('title')
@@ -28,11 +28,11 @@
                 </div>
 
                 <div>
-                    <label for="category" class="block text-sm font-bold uppercase text-ink-700 mb-2">What are you looking for?</label>
+                    <label for="category" class="block text-sm font-medium text-ink-700 mb-2">What are you looking for?</label>
                     <select
                         id="category"
                         name="category"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-brass-400"
+                        class="field"
                         required
                     >
                         <option value="">Select category</option>
@@ -43,37 +43,37 @@
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-bold uppercase text-ink-700 mb-2">Description</label>
+                    <label for="description" class="block text-sm font-medium text-ink-700 mb-2">Description</label>
                     <textarea
                         id="description"
                         name="description"
                         rows="5"
                         placeholder="Tell others what you're looking for..."
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-brass-400"
+                        class="field"
                         required
                     >{{ old('description') }}</textarea>
                 </div>
 
                 <div>
-                    <label for="location" class="block text-sm font-bold uppercase text-ink-700 mb-2">Location (Optional)</label>
+                    <label for="location" class="block text-sm font-medium text-ink-700 mb-2">Location (Optional)</label>
                     <input
                         type="text"
                         id="location"
                         name="location"
                         placeholder="e.g., Library, Campus Cafe"
                         value="{{ old('location') }}"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-brass-400"
+                        class="field"
                     >
                 </div>
 
                 <div>
-                    <label for="starts_at" class="block text-sm font-bold uppercase text-ink-700 mb-2">Date &amp; Time (Optional)</label>
+                    <label for="starts_at" class="block text-sm font-medium text-ink-700 mb-2">Date &amp; Time (Optional)</label>
                     <input
                         type="datetime-local"
                         id="starts_at"
                         name="starts_at"
                         value="{{ old('starts_at') }}"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-brass-400"
+                        class="field"
                     >
                     @error('starts_at')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

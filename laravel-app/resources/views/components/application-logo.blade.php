@@ -1,3 +1,3 @@
-<div {{ $attributes->merge(['class' => 'flex items-center justify-center rounded-none border-2 border-ink-900 bg-brass-400 font-display font-extrabold text-ink-900']) }}>
+<div {{ $attributes->merge(['class' => 'flex items-center justify-center rounded-xl bg-gradient-to-br from-brass-500 to-brutalPink font-display font-extrabold text-white shadow-soft']) }}>
     UL
 </div>

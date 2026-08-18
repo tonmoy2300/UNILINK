@@ -1,6 +1,6 @@
 <section>
     <header>
-        <h2 class="font-display font-extrabold uppercase tracking-tight text-lg text-ink-900">
+        <h2 class="font-display font-extrabold tracking-tight text-lg text-ink-900">
             {{ __('Update Password') }}
         </h2>
 

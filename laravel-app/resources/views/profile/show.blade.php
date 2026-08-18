@@ -9,7 +9,7 @@
         <div class="card p-8 mb-8">
             <div class="flex justify-between items-start mb-6">
                 <div class="flex items-center space-x-6">
-                    <img src="{{ $profileUser->profile_photo_url }}" alt="{{ $profileUser->name }}" class="w-24 h-24 rounded-full object-cover border-2 border-ink-900">
+                    <img src="{{ $profileUser->profile_photo_url }}" alt="{{ $profileUser->name }}" class="w-24 h-24 rounded-full object-cover border border-ink-200">
                     <div>
                         <h1 class="page-title">{{ $profileUser->name }}</h1>
                         <p class="text-ink-600">{{ '@' . $profileUser->username }} &middot; {{ $profileUser->email }}</p>
@@ -29,7 +29,7 @@
             </div>
 
             @if ($profileUser->department || $profileUser->batch_year)
-                <div class="mt-6 pt-6 border-t-2 border-ink-900 text-sm text-ink-600">
+                <div class="mt-6 pt-6 border-t border-ink-200 text-sm text-ink-600">
                     {{ $profileUser->department }} @if($profileUser->batch_year) &middot; Batch {{ $profileUser->batch_year }} @endif
                 </div>
             @endif
@@ -43,18 +43,18 @@
             @if ($profileUser->interests->isNotEmpty())
                 <div class="mt-4 flex flex-wrap gap-2">
                     @foreach ($profileUser->interests as $interest)
-                        <span class="pill bg-brass-400 text-ink-900">{{ $interest->name }}</span>
+                        <span class="pill-brand">{{ $interest->name }}</span>
                     @endforeach
                 </div>
             @endif
         </div>
 
         <!-- Activity Tabs -->
-        <div class="flex space-x-4 mb-8 border-b-2 border-ink-900">
-            <a href="?tab=posts" class="px-4 py-2 border-b-4 {{ request('tab') !== 'clubs' ? 'border-brass-400 text-ink-900' : 'border-transparent text-ink-600' }} font-bold uppercase">
+        <div class="flex space-x-4 mb-8 border-b border-ink-200">
+            <a href="?tab=posts" class="px-4 py-2 border-b-2 {{ request('tab') !== 'clubs' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Posts
             </a>
-            <a href="?tab=clubs" class="px-4 py-2 border-b-4 {{ request('tab') === 'clubs' ? 'border-brass-400 text-ink-900' : 'border-transparent text-ink-600' }} font-bold uppercase">
+            <a href="?tab=clubs" class="px-4 py-2 border-b-2 {{ request('tab') === 'clubs' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Clubs
             </a>
         </div>
@@ -80,7 +80,7 @@
                     <div class="card p-6">
                         <h3 class="text-xl font-bold text-ink-900 mb-2">{{ $club->name }}</h3>
                         <p class="text-ink-600 text-sm mb-4">{{ Str::limit($club->description, 100) }}</p>
-                        <a href="{{ route('clubs.show', $club) }}" class="text-ink-700 hover:text-ink-900 text-sm font-bold uppercase">
+                        <a href="{{ route('clubs.show', $club) }}" class="text-ink-700 hover:text-ink-900 text-sm font-semibold">
                             View Club &rarr;
                         </a>
                     </div>

@@ -34,13 +34,13 @@
         <!-- Requests Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @forelse ($requests as $request)
-                <div class="card p-6 transition hover:shadow-brutal-lg">
+                <div class="card p-6 transition hover:shadow-soft-lg">
                     <div class="flex justify-between items-start mb-3">
                         <div class="flex items-center space-x-3">
-                            <img src="{{ $request->user->profile_photo_url }}" alt="{{ $request->user->name }}" class="w-10 h-10 rounded-full border-2 border-ink-900">
+                            <img src="{{ $request->user->profile_photo_url }}" alt="{{ $request->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
                             <div>
                                 <h4 class="font-semibold text-ink-900">{{ $request->user->name }}</h4>
-                                <span class="pill bg-brutalBlue text-white">{{ ucfirst(str_replace('_', ' ', $request->category)) }}</span>
+                                <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">{{ ucfirst(str_replace('_', ' ', $request->category)) }}</span>
                             </div>
                         </div>
                     </div>

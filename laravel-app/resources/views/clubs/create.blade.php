@@ -12,13 +12,13 @@
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-bold uppercase text-ink-700 mb-2">Club Name</label>
+                    <label for="name" class="block text-sm font-medium text-ink-700 mb-2">Club Name</label>
                     <input
                         type="text"
                         id="name"
                         name="name"
                         value="{{ old('name') }}"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900 @error('name') border-red-500 @enderror"
+                        class="field @error('name') border-red-500 @enderror"
                         required
                     >
                     @error('name')
@@ -27,12 +27,12 @@
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-bold uppercase text-ink-700 mb-2">Description</label>
+                    <label for="description" class="block text-sm font-medium text-ink-700 mb-2">Description</label>
                     <textarea
                         id="description"
                         name="description"
                         rows="5"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900 @error('description') border-red-500 @enderror"
+                        class="field @error('description') border-red-500 @enderror"
                         required
                     >{{ old('description') }}</textarea>
                     @error('description')
@@ -41,19 +41,19 @@
                 </div>
 
                 <div>
-                    <label for="category" class="block text-sm font-bold uppercase text-ink-700 mb-2">Category</label>
+                    <label for="category" class="block text-sm font-medium text-ink-700 mb-2">Category</label>
                     <input
                         type="text"
                         id="category"
                         name="category"
                         value="{{ old('category') }}"
                         placeholder="e.g., Technology, Arts, Sports"
-                        class="w-full px-4 py-2 border-2 border-ink-900 rounded-none focus:ring-brass-400 focus:border-ink-900"
+                        class="field"
                     >
                 </div>
 
                 <div>
-                    <label for="cover_image" class="block text-sm font-bold uppercase text-ink-700 mb-2">Cover Image (optional)</label>
+                    <label for="cover_image" class="block text-sm font-medium text-ink-700 mb-2">Cover Image (optional)</label>
                     <input type="file" id="cover_image" name="cover_image" accept="image/png,image/jpeg,image/webp" class="w-full text-sm">
                     @error('cover_image')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <input type="checkbox" id="is_public" name="is_public" value="1" checked class="rounded-none border-2 border-ink-900">
+                    <input type="checkbox" id="is_public" name="is_public" value="1" checked class="rounded border-ink-300 text-brass-500 focus:ring-brass-500">
                     <label for="is_public" class="text-sm text-ink-700">Anyone can join without approval</label>
                 </div>
 
