@@ -54,6 +54,10 @@
                             @if ($req->message)
                                 <p class="text-sm text-ink-600">{{ $req->message }}</p>
                             @endif
+
+                            @if ($req->isVisibleTo(auth()->user()))
+                                <x-private-thread :messages="$req->messages" :action="route('competitions.requests.reply', $req)" />
+                            @endif
                         </div>
                     @empty
                         <p class="text-ink-600 text-center py-4">No applicants yet</p>
@@ -64,6 +68,10 @@
             <div class="card p-6">
                 @if ($myRequest)
                     <p class="text-sm text-ink-600">You've already applied to this competition.</p>
+
+                    @if ($myRequest->isVisibleTo(auth()->user()))
+                        <x-private-thread :messages="$myRequest->messages" :action="route('competitions.requests.reply', $myRequest)" />
+                    @endif
                 @elseif ($competition->status !== 'open')
                     <p class="text-sm text-ink-600">Registration for this competition is closed.</p>
                 @else

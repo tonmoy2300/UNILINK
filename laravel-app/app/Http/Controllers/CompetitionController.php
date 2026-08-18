@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\JoinCompetitionRequest;
 use App\Http\Requests\StoreCompetitionRequest;
+use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\Competition;
+use App\Models\CompetitionRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -43,12 +45,26 @@ class CompetitionController extends Controller
 
         $isOrganizer = $competition->organizer_id === $request->user()->id;
 
+        $myRequest?->load('messages.sender');
+
         return view('competitions.show', [
             'competition' => $competition,
             'myRequest' => $myRequest,
             'isOrganizer' => $isOrganizer,
-            'requests' => $isOrganizer ? $competition->requests()->with('user')->get() : collect(),
+            'requests' => $isOrganizer ? $competition->requests()->with(['user', 'messages.sender'])->get() : collect(),
         ]);
+    }
+
+    public function reply(StorePrivateMessageRequest $request, CompetitionRequest $competitionRequest): RedirectResponse
+    {
+        abort_unless($competitionRequest->isVisibleTo($request->user()), 403);
+
+        $competitionRequest->messages()->create([
+            'sender_id' => $request->user()->id,
+            'body' => $request->validated('body'),
+        ]);
+
+        return redirect()->route('competitions.show', $competitionRequest->competition_id);
     }
 
     public function join(JoinCompetitionRequest $request, Competition $competition): RedirectResponse

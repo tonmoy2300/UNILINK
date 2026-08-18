@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class BloodResponse extends Model
 {
@@ -43,6 +44,16 @@ class BloodResponse extends Model
     public function contactIsRevealed(): bool
     {
         return $this->donor_consent && $this->requester_consent;
+    }
+
+    public function messages(): MorphMany
+    {
+        return $this->morphMany(PrivateMessage::class, 'repliable')->oldest();
+    }
+
+    public function isVisibleTo(User $user): bool
+    {
+        return $user->id === $this->donor_id || $user->id === $this->bloodRequest->requester_id;
     }
 
     public function markConsentGiven(User $actingUser): void

@@ -50,4 +50,53 @@ class BloodTest extends TestCase
         $this->assertTrue($response->contactIsRevealed());
         $this->assertNotNull($response->contact_revealed_at);
     }
+
+    public function test_donor_and_requester_can_privately_reply_but_others_cannot(): void
+    {
+        $requester = User::factory()->create();
+        $bloodRequest = BloodRequest::factory()->create(['requester_id' => $requester->id]);
+
+        $donor = User::factory()->create();
+        $this->actingAs($donor)->post(route('blood.respond', $bloodRequest), [
+            'message' => 'I can donate.',
+        ]);
+
+        $response = BloodResponse::where('blood_request_id', $bloodRequest->id)
+            ->where('donor_id', $donor->id)
+            ->firstOrFail();
+
+        // Donor (response owner) can reply.
+        $this->actingAs($donor)
+            ->post(route('blood.responses.reply', $response), ['body' => 'What time works?'])
+            ->assertRedirect(route('blood.show', $bloodRequest));
+
+        // Requester (parent request owner) can reply.
+        $this->actingAs($requester)
+            ->post(route('blood.responses.reply', $response), ['body' => 'Tomorrow morning?'])
+            ->assertRedirect(route('blood.show', $bloodRequest));
+
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'blood_response',
+            'repliable_id' => $response->id,
+            'sender_id' => $donor->id,
+            'body' => 'What time works?',
+        ]);
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'blood_response',
+            'repliable_id' => $response->id,
+            'sender_id' => $requester->id,
+            'body' => 'Tomorrow morning?',
+        ]);
+
+        $messages = $response->fresh()->messages()->get();
+        $this->assertCount(2, $messages);
+        $this->assertSame('What time works?', $messages->first()->body);
+        $this->assertSame('Tomorrow morning?', $messages->last()->body);
+
+        // An unrelated third user cannot post into the thread.
+        $stranger = User::factory()->create();
+        $this->actingAs($stranger)
+            ->post(route('blood.responses.reply', $response), ['body' => 'Let me in'])
+            ->assertForbidden();
+    }
 }

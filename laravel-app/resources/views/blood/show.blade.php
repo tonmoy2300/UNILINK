@@ -68,6 +68,10 @@
                                     @endif
                                 </div>
                             @endif
+
+                            @if ($response->isVisibleTo(auth()->user()))
+                                <x-private-thread :messages="$response->messages" :action="route('blood.responses.reply', $response)" />
+                            @endif
                         </div>
                     @empty
                         <p class="text-ink-600 text-center py-4">No donor responses yet</p>
@@ -96,6 +100,10 @@
                                 Agree to Share My Contact
                             </button>
                         </form>
+                    @endif
+
+                    @if ($myResponse->isVisibleTo(auth()->user()))
+                        <x-private-thread :messages="$myResponse->messages" :action="route('blood.responses.reply', $myResponse)" />
                     @endif
                 @else
                     <form action="{{ route('blood.respond', $bloodRequest) }}" method="POST" class="space-y-4">

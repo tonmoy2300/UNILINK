@@ -107,4 +107,57 @@ class CompetitionTest extends TestCase
         $response->assertForbidden();
         $this->assertSame('open', $competition->fresh()->status);
     }
+
+    public function test_applicant_and_organizer_can_privately_reply_but_others_cannot(): void
+    {
+        $organizer = User::factory()->create();
+        $competition = Competition::factory()->create([
+            'organizer_id' => $organizer->id,
+            'max_participants' => 5,
+            'status' => 'open',
+        ]);
+
+        $applicant = User::factory()->create();
+        $this->actingAs($applicant)->post(route('competitions.join', $competition), [
+            'message' => 'Excited to join!',
+        ]);
+
+        $competitionRequest = CompetitionRequest::where('competition_id', $competition->id)
+            ->where('user_id', $applicant->id)
+            ->firstOrFail();
+
+        // Applicant (request owner) can reply.
+        $this->actingAs($applicant)
+            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'What should I bring?'])
+            ->assertRedirect(route('competitions.show', $competition));
+
+        // Organizer (parent competition owner) can reply.
+        $this->actingAs($organizer)
+            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Just yourself!'])
+            ->assertRedirect(route('competitions.show', $competition));
+
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'competition_request',
+            'repliable_id' => $competitionRequest->id,
+            'sender_id' => $applicant->id,
+            'body' => 'What should I bring?',
+        ]);
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'competition_request',
+            'repliable_id' => $competitionRequest->id,
+            'sender_id' => $organizer->id,
+            'body' => 'Just yourself!',
+        ]);
+
+        $messages = $competitionRequest->fresh()->messages()->get();
+        $this->assertCount(2, $messages);
+        $this->assertSame('What should I bring?', $messages->first()->body);
+        $this->assertSame('Just yourself!', $messages->last()->body);
+
+        // An unrelated third user cannot post into the thread.
+        $stranger = User::factory()->create();
+        $this->actingAs($stranger)
+            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Let me in'])
+            ->assertForbidden();
+    }
 }

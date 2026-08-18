@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\BloodResponse;
 use App\Models\Club;
+use App\Models\CompetitionRequest;
+use App\Models\LinkupResponse;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -29,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
             'post' => Post::class,
             'club' => Club::class,
             'user' => User::class,
+            'linkup_response' => LinkupResponse::class,
+            'blood_response' => BloodResponse::class,
+            'competition_request' => CompetitionRequest::class,
         ]);
 
         RateLimiter::for('content-writes', function ($request) {

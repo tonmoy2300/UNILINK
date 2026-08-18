@@ -4,22 +4,20 @@ This repo is already initialized locally as a git repository (`git init` was run
 
 > **Why this file exists:** the Laravel app used to carry its own `.git` folder (inside `laravel-app/`), but it was still pointed at the upstream `laravel/laravel` template repo and never actually tracked the real UniLink code. That's been replaced with a fresh, clean repo rooted here at `unilink_fixed/`, covering both the Laravel app and the original Python prototype.
 
-## 1. Check what's about to be committed
+## 1. The first commit is already done
 
-Before your first commit, it's worth a quick look so nothing sensitive slips in:
+Claude already ran `git init` and made the first few commits for you in this workspace, so **you don't need to run `git add` / `git commit` yourself right now** — that's why those commands "weren't working": there was nothing left to commit (`git commit` with no changes just says `nothing to commit, working tree clean`, which is normal, not an error).
+
+Check the current state any time with:
 
 ```bash
 git status
+git log --oneline
 ```
 
-You should **not** see `laravel-app/vendor/`, `laravel-app/node_modules/`, `laravel-app/.env`, `laravel-app/database/database.sqlite`, or `.venv/` in the list — the `.gitignore` files already exclude all of these. If any of them show up, stop and check `.gitignore` before continuing.
+`git status` should print `nothing to commit, working tree clean` when there's nothing new, and should **never** show `laravel-app/vendor/`, `laravel-app/node_modules/`, `laravel-app/.env`, `laravel-app/database/database.sqlite`, or `.venv/` — the `.gitignore` files already exclude all of these.
 
-## 2. Make the first commit
-
-```bash
-git add -A
-git commit -m "Initial commit: UniLink Laravel app with Neo-Brutalism UI"
-```
+You'll use `git add -A` + `git commit` again in step 5 below, once you've made new changes of your own.
 
 ## 3. Create an empty repository on GitHub
 

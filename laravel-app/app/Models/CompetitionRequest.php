@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class CompetitionRequest extends Model
 {
@@ -21,5 +22,15 @@ class CompetitionRequest extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function messages(): MorphMany
+    {
+        return $this->morphMany(PrivateMessage::class, 'repliable')->oldest();
+    }
+
+    public function isVisibleTo(User $user): bool
+    {
+        return $user->id === $this->user_id || $user->id === $this->competition->organizer_id;
     }
 }

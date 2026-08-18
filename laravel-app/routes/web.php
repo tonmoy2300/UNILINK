@@ -53,6 +53,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/competitions/{competition}/join', [CompetitionController::class, 'join'])->middleware('throttle:content-writes')->name('competitions.join');
     Route::post('/competitions/{competition}/close', [CompetitionController::class, 'close'])->middleware('throttle:content-writes')->name('competitions.close');
     Route::delete('/competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
+    Route::post('/competitions/requests/{competitionRequest}/messages', [CompetitionController::class, 'reply'])->middleware('throttle:content-writes')->name('competitions.requests.reply');
 
     // LinkUp
     Route::get('/linkup', [LinkupController::class, 'index'])->name('linkup.index');
@@ -62,6 +63,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/linkup/{linkup}/respond', [LinkupController::class, 'respond'])->middleware('throttle:content-writes')->name('linkup.respond');
     Route::post('/linkup/{linkup}/close', [LinkupController::class, 'close'])->middleware('throttle:content-writes')->name('linkup.close');
     Route::delete('/linkup/{linkup}', [LinkupController::class, 'destroy'])->name('linkup.destroy');
+    Route::post('/linkup/responses/{response}/messages', [LinkupController::class, 'reply'])->middleware('throttle:content-writes')->name('linkup.responses.reply');
 
     // Blood donation
     Route::get('/blood', [BloodController::class, 'index'])->name('blood.index');
@@ -72,6 +74,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/blood/responses/{response}/consent', [BloodController::class, 'consent'])->middleware('throttle:content-writes')->name('blood.consent');
     Route::post('/blood/{bloodRequest}/close', [BloodController::class, 'close'])->middleware('throttle:content-writes')->name('blood.close');
     Route::delete('/blood/{bloodRequest}', [BloodController::class, 'destroy'])->name('blood.destroy');
+    Route::post('/blood/responses/{response}/messages', [BloodController::class, 'reply'])->middleware('throttle:content-writes')->name('blood.responses.reply');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');

@@ -44,4 +44,52 @@ class LinkupTest extends TestCase
         $closeResponse->assertRedirect(route('linkup.index'));
         $this->assertSame('closed', $linkup->fresh()->status);
     }
+
+    public function test_response_owner_and_request_owner_can_privately_reply_but_others_cannot(): void
+    {
+        $requester = User::factory()->create();
+        $linkup = LinkupRequest::factory()->create(['user_id' => $requester->id]);
+
+        $responder = User::factory()->create();
+        $this->actingAs($responder)->post(route('linkup.respond', $linkup), [
+            'response' => 'interested',
+            'message' => 'Count me in!',
+        ]);
+
+        $response = $linkup->responses()->where('user_id', $responder->id)->firstOrFail();
+
+        // Response owner can reply.
+        $this->actingAs($responder)
+            ->post(route('linkup.responses.reply', $response), ['body' => 'When do we meet?'])
+            ->assertRedirect(route('linkup.show', $linkup));
+
+        // Parent request owner can reply.
+        $this->actingAs($requester)
+            ->post(route('linkup.responses.reply', $response), ['body' => 'How about 6pm?'])
+            ->assertRedirect(route('linkup.show', $linkup));
+
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'linkup_response',
+            'repliable_id' => $response->id,
+            'sender_id' => $responder->id,
+            'body' => 'When do we meet?',
+        ]);
+        $this->assertDatabaseHas('private_messages', [
+            'repliable_type' => 'linkup_response',
+            'repliable_id' => $response->id,
+            'sender_id' => $requester->id,
+            'body' => 'How about 6pm?',
+        ]);
+
+        $messages = $response->fresh()->messages()->get();
+        $this->assertCount(2, $messages);
+        $this->assertSame('When do we meet?', $messages->first()->body);
+        $this->assertSame('How about 6pm?', $messages->last()->body);
+
+        // An unrelated third user cannot post into the thread.
+        $stranger = User::factory()->create();
+        $this->actingAs($stranger)
+            ->post(route('linkup.responses.reply', $response), ['body' => 'Let me in'])
+            ->assertForbidden();
+    }
 }

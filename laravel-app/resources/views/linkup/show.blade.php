@@ -36,12 +36,17 @@
                 <h3 class="text-lg font-display font-extrabold tracking-tight text-ink-900 mb-4">Responses</h3>
                 <div class="space-y-4">
                     @forelse ($linkup->responses as $response)
-                        <div class="border-t border-ink-200 pt-4 flex items-center space-x-3">
-                            <img src="{{ $response->user->profile_photo_url }}" alt="{{ $response->user->name }}" class="w-8 h-8 rounded-full border border-ink-200">
-                            <div>
-                                <p class="font-semibold text-sm">{{ $response->user->name }}</p>
-                                <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) — {{ $response->message }} @endif</p>
+                        <div class="border-t border-ink-200 pt-4">
+                            <div class="flex items-center space-x-3">
+                                <img src="{{ $response->user->profile_photo_url }}" alt="{{ $response->user->name }}" class="w-8 h-8 rounded-full border border-ink-200">
+                                <div>
+                                    <p class="font-semibold text-sm">{{ $response->user->name }}</p>
+                                    <p class="text-sm text-ink-600">{{ ucfirst($response->response) }}@if($response->message) — {{ $response->message }} @endif</p>
+                                </div>
                             </div>
+                            @if ($response->isVisibleTo(auth()->user()))
+                                <x-private-thread :messages="$response->messages" :action="route('linkup.responses.reply', $response)" />
+                            @endif
                         </div>
                     @empty
                         <p class="text-ink-600 text-center py-4">No responses yet</p>
@@ -68,6 +73,10 @@
                         {{ $myResponse ? 'Update Response' : 'Send Response' }}
                     </button>
                 </form>
+
+                @if ($myResponse && $myResponse->isVisibleTo(auth()->user()))
+                    <x-private-thread :messages="$myResponse->messages" :action="route('linkup.responses.reply', $myResponse)" />
+                @endif
             </div>
         @endif
     </div>

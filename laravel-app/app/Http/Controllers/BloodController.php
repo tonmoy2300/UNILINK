@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\RespondBloodRequestRequest;
 use App\Http\Requests\StoreBloodRequestRequest;
+use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\BloodRequest;
 use App\Models\BloodResponse;
 use App\Notifications\BloodContactRevealed;
@@ -48,13 +49,26 @@ class BloodController extends Controller
         $isOwner = $bloodRequest->isOwnedBy($request->user());
         $myResponse = $bloodRequest->responses()->where('donor_id', $request->user()->id)->first();
 
-        $bloodRequest->load($isOwner ? ['responses.donor'] : []);
+        $bloodRequest->load($isOwner ? ['responses.donor', 'responses.messages.sender'] : []);
+        $myResponse?->load('messages.sender');
 
         return view('blood.show', [
             'bloodRequest' => $bloodRequest,
             'isOwner' => $isOwner,
             'myResponse' => $myResponse,
         ]);
+    }
+
+    public function reply(StorePrivateMessageRequest $request, BloodResponse $response): RedirectResponse
+    {
+        abort_unless($response->isVisibleTo($request->user()), 403);
+
+        $response->messages()->create([
+            'sender_id' => $request->user()->id,
+            'body' => $request->validated('body'),
+        ]);
+
+        return redirect()->route('blood.show', $response->blood_request_id);
     }
 
     public function respond(RespondBloodRequestRequest $request, BloodRequest $bloodRequest): RedirectResponse
