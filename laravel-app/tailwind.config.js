@@ -13,14 +13,14 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['"Inter"', ...defaultTheme.fontFamily.sans],
-                display: ['"Space Grotesk"', ...defaultTheme.fontFamily.sans],
+                display: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 // Neutral scale (text, borders, backgrounds) — soft violet-tinted grays
                 ink: {
-                    50: '#FAF9FC',
-                    100: '#F1EEF9',
-                    200: '#E1DEEE',
+                    50: '#FAFAFC',
+                    100: '#F2F1F8',
+                    200: '#E4E2F0',
                     300: '#C9C4DC',
                     400: '#9992B5',
                     500: '#6F6791',
@@ -49,13 +49,13 @@ export default {
                     500: '#FF6B5B',
                     600: '#F04B3A',
                 },
-                // Tertiary accent — soft periwinkle, for status variety
+                // Tertiary accent — teal, for status variety (distinct from the violet primary)
                 brutalBlue: {
-                    DEFAULT: '#6366F1',
-                    50: '#EEF2FF',
-                    100: '#E0E7FF',
-                    400: '#818CF8',
-                    500: '#6366F1',
+                    DEFAULT: '#14B8A6',
+                    50: '#F0FDFA',
+                    100: '#CCFBF1',
+                    400: '#2DD4BF',
+                    500: '#14B8A6',
                 },
             },
             boxShadow: {

@@ -12,6 +12,9 @@
     * {
         scroll-behavior: smooth;
     }
+    [x-cloak] {
+        display: none !important;
+    }
 }
 
 @layer components {

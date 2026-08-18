@@ -21,7 +21,7 @@
                             <span>Created {{ $club->created_at->format('M d, Y') }}</span>
                         </div>
                     </div>
-                    <div class="space-x-2">
+                    <div class="space-x-2" x-data="{ open: false }">
                         @if ($membership && $membership->status === 'approved')
                             <form action="{{ route('clubs.leave', $club) }}" method="POST" class="inline">
                                 @csrf
@@ -31,13 +31,13 @@
                             <span class="pill bg-brass-50 text-brass-700 border border-brass-200 inline-block">Request Pending</span>
                         @elseif ($membership && $membership->status === 'rejected')
                             <span class="pill bg-red-50 text-red-600 border border-red-100 inline-block">Request Declined</span>
-                        @else
+                        @elseif ($club->is_public)
                             <form action="{{ route('clubs.join', $club) }}" method="POST" class="inline">
                                 @csrf
-                                <button type="submit" class="btn-primary">
-                                    {{ $club->is_public ? 'Join Club' : 'Request to Join' }}
-                                </button>
+                                <button type="submit" class="btn-primary">Join Club</button>
                             </form>
+                        @else
+                            <button type="button" @click="open = !open" class="btn-primary">Request to Join</button>
                         @endif
 
                         @can('delete', $club)
@@ -46,6 +46,22 @@
                                 <button class="btn-outline">Delete Club</button>
                             </form>
                         @endcan
+
+                        @if (! $membership && ! $club->is_public)
+                            <div x-show="open" x-cloak x-transition class="mt-4 w-full">
+                                <form action="{{ route('clubs.join', $club) }}" method="POST" class="space-y-3">
+                                    @csrf
+                                    <textarea
+                                        name="request_message"
+                                        rows="3"
+                                        maxlength="500"
+                                        class="field"
+                                        placeholder="Tell the club admins why you'd like to join (optional)"
+                                    ></textarea>
+                                    <button type="submit" class="btn-primary">Send Request</button>
+                                </form>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -78,6 +94,45 @@
                 </div>
             </div>
         @endif
+
+        <!-- Members Section -->
+        <div class="card p-6 mb-8">
+            <h3 class="text-lg font-bold mb-4">Members ({{ $members->count() }})</h3>
+            <div class="space-y-3">
+                @foreach ($members as $member)
+                    @php
+                        $role = $memberRoles->get($member->id, 'member');
+                        $roleLabel = match ($role) {
+                            'owner' => 'Owner',
+                            'admin' => 'Admin',
+                            'moderator' => 'Manager',
+                            default => 'Member',
+                        };
+                    @endphp
+                    <div class="flex items-center justify-between border-b border-ink-200 pb-3 last:border-b-0">
+                        <div class="flex items-center gap-3">
+                            <img src="{{ $member->profile_photo_url }}" alt="{{ $member->name }}" class="w-9 h-9 rounded-full border border-ink-200">
+                            <div>
+                                <p class="font-semibold text-ink-900">{{ $member->name }}</p>
+                                <span class="pill {{ $role === 'owner' ? 'bg-brass-50 text-brass-700 border-brass-200' : ($role === 'admin' ? 'bg-brutalBlue-50 text-brutalBlue-500 border-brutalBlue-100' : ($role === 'moderator' ? 'bg-brutalPink-50 text-brutalPink-600 border-brutalPink-100' : '')) }}">
+                                    {{ $roleLabel }}
+                                </span>
+                            </div>
+                        </div>
+                        @if ($isOwner && $role !== 'owner')
+                            <form action="{{ route('clubs.members.role', [$club, $member]) }}" method="POST" class="flex items-center gap-2">
+                                @csrf
+                                <select name="role" onchange="this.form.submit()" class="field !w-auto text-sm py-1.5">
+                                    <option value="member" @selected($role === 'member')>Member</option>
+                                    <option value="admin" @selected($role === 'admin')>Admin</option>
+                                    <option value="moderator" @selected($role === 'moderator')>Manager</option>
+                                </select>
+                            </form>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </div>
 
         <!-- Events Section -->
         <div class="card p-6 mb-8">

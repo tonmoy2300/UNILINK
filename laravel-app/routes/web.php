@@ -40,6 +40,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/clubs/{club}/leave', [ClubController::class, 'leave'])->middleware('throttle:content-writes')->name('clubs.leave');
     Route::post('/clubs/{club}/members/{membership}/approve', [ClubController::class, 'approveMember'])->middleware('throttle:content-writes')->name('clubs.members.approve');
     Route::post('/clubs/{club}/members/{membership}/reject', [ClubController::class, 'rejectMember'])->middleware('throttle:content-writes')->name('clubs.members.reject');
+    Route::post('/clubs/{club}/members/{member}/role', [ClubController::class, 'updateMemberRole'])->middleware('throttle:content-writes')->name('clubs.members.role');
     Route::post('/clubs/{club}/posts', [ClubController::class, 'storePost'])->middleware('throttle:content-writes')->name('clubs.storePost');
     Route::post('/clubs/{club}/events', [ClubController::class, 'storeEvent'])->middleware('throttle:content-writes')->name('clubs.events.store');
     Route::delete('/clubs/{club}/events/{event}', [ClubController::class, 'destroyEvent'])->name('clubs.events.destroy');

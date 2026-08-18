@@ -6,10 +6,12 @@ use App\Http\Requests\JoinClubRequest;
 use App\Http\Requests\StoreClubEventRequest;
 use App\Http\Requests\StoreClubPostRequest;
 use App\Http\Requests\StoreClubRequest;
+use App\Http\Requests\UpdateClubMemberRoleRequest;
 use App\Models\Club;
 use App\Models\ClubAdmin;
 use App\Models\ClubEvent;
 use App\Models\ClubMember;
+use App\Models\User;
 use App\Notifications\ClubMembershipDecided;
 use App\Notifications\NewClubAnnouncement;
 use App\Notifications\NewClubJoinRequest;
@@ -76,14 +78,21 @@ class ClubController extends Controller
 
         $events = $club->events()->with('organizer')->orderBy('event_date')->get();
 
+        $members = $club->members()->orderBy('name')->get();
+        $memberRoles = $club->admins()->pluck('role', 'user_id');
+        $isOwner = $memberRoles->get($request->user()->id) === 'owner';
+
         return view('clubs.show', [
             'club' => $club,
             'is_member' => $membership && $membership->status === 'approved',
             'membership' => $membership,
             'isAdmin' => $isAdmin,
+            'isOwner' => $isOwner,
             'posts' => $posts,
             'pendingRequests' => $pendingRequests,
             'events' => $events,
+            'members' => $members,
+            'memberRoles' => $memberRoles,
         ]);
     }
 
@@ -175,6 +184,34 @@ class ClubController extends Controller
         $membership->user->notify(new ClubMembershipDecided($membership));
 
         return back();
+    }
+
+    public function updateMemberRole(UpdateClubMemberRoleRequest $request, Club $club, User $member): RedirectResponse
+    {
+        $this->authorize('manageRoles', $club);
+
+        $isOwnerTarget = $club->admins()->where('user_id', $member->id)->where('role', 'owner')->exists();
+
+        if ($isOwnerTarget) {
+            return back()->withErrors(['role' => "The club owner's role can't be changed here."]);
+        }
+
+        if (! $club->members()->where('users.id', $member->id)->exists()) {
+            return back()->withErrors(['role' => 'That user is not a member of this club.']);
+        }
+
+        $role = $request->validated('role');
+
+        if ($role === 'member') {
+            $club->admins()->where('user_id', $member->id)->delete();
+        } else {
+            $club->admins()->updateOrCreate(
+                ['user_id' => $member->id],
+                ['role' => $role, 'assigned_at' => now()]
+            );
+        }
+
+        return back()->with('status', 'Member role updated.');
     }
 
     public function storePost(StoreClubPostRequest $request, Club $club): RedirectResponse

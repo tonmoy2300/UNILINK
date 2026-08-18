@@ -21,4 +21,9 @@ class ClubPolicy
     {
         return $user->isAdmin() || $club->admins()->where('user_id', $user->id)->where('role', 'owner')->exists();
     }
+
+    public function manageRoles(User $user, Club $club): bool
+    {
+        return $user->isAdmin() || $club->admins()->where('user_id', $user->id)->where('role', 'owner')->exists();
+    }
 }
