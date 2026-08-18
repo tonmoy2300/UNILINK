@@ -54,8 +54,24 @@ To use MySQL instead of SQLite, edit `laravel-app/.env` and switch the commented
 
 ---
 
+## 🌐 Putting it online
+
+Want a real public URL (for a demo, a viva slide, or to show someone
+remotely)? See [DEPLOY_ONLINE.md](DEPLOY_ONLINE.md) for the quick free path
+(Railway). For a production-grade deploy with backups, a custom domain, and
+a legal-compliance checklist, see
+[laravel-app/DEPLOYMENT.md](laravel-app/DEPLOYMENT.md) instead.
+
+Pushing new code to GitHub does **not** update a live deploy by itself
+unless the host is connected to auto-deploy from the repo (Railway is, once
+set up per the guide above) — see [GITHUB_SETUP.md](GITHUB_SETUP.md) for how
+GitHub updates work.
+
 ## 📝 More docs
 
 - [HOW_I_BUILT_THIS.md](HOW_I_BUILT_THIS.md) — architecture walkthrough (routes → controllers → models → views)
+- [HOW_IT_WORKS_BANGLISH.md](HOW_IT_WORKS_BANGLISH.md) — same walkthrough, in Banglish, assuming zero PHP knowledge
 - [VIVA_PREP.md](VIVA_PREP.md) / [VIVA_TEAM_DIVISION.md](VIVA_TEAM_DIVISION.md) — defending this project to faculty
+- [GITHUB_SETUP.md](GITHUB_SETUP.md) — how this repo got onto GitHub and how to push updates
+- [DEPLOY_ONLINE.md](DEPLOY_ONLINE.md) — quick free hosting for a demo
 - [laravel-app/DEPLOYMENT.md](laravel-app/DEPLOYMENT.md) — deploying the app for real (Docker included)
