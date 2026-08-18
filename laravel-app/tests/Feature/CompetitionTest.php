@@ -108,7 +108,7 @@ class CompetitionTest extends TestCase
         $this->assertSame('open', $competition->fresh()->status);
     }
 
-    public function test_applicant_and_organizer_can_privately_reply_but_others_cannot(): void
+    public function test_approving_an_applicant_lets_both_sides_dm_each_other(): void
     {
         $organizer = User::factory()->create();
         $competition = Competition::factory()->create([
@@ -126,50 +126,27 @@ class CompetitionTest extends TestCase
             ->where('user_id', $applicant->id)
             ->firstOrFail();
 
-        // Messaging is locked until the organizer approves the applicant.
-        $this->actingAs($applicant)
-            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Too early'])
-            ->assertForbidden();
+        // Before approval, canMessage() is false — the "Message" link/DM is gated on this.
+        $this->assertFalse($competitionRequest->fresh()->canMessage($applicant));
 
         $this->actingAs($organizer)
             ->post(route('competitions.requests.approve', [$competition, $competitionRequest]))
             ->assertRedirect(route('competitions.show', $competition));
 
-        $this->assertSame('approved', $competitionRequest->fresh()->status);
+        $competitionRequest->refresh();
+        $this->assertSame('approved', $competitionRequest->status);
+        $this->assertTrue($competitionRequest->canMessage($applicant));
+        $this->assertTrue($competitionRequest->canMessage($organizer));
 
-        // Applicant (request owner) can reply.
+        // Approval unlocks the normal DM inbox, not a request-scoped thread.
         $this->actingAs($applicant)
-            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'What should I bring?'])
-            ->assertRedirect(route('competitions.show', $competition));
+            ->post(route('messages.store', $organizer), ['body' => 'What should I bring?'])
+            ->assertRedirect(route('messages.show', $organizer));
 
-        // Organizer (parent competition owner) can reply.
-        $this->actingAs($organizer)
-            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Just yourself!'])
-            ->assertRedirect(route('competitions.show', $competition));
-
-        $this->assertDatabaseHas('private_messages', [
-            'repliable_type' => 'competition_request',
-            'repliable_id' => $competitionRequest->id,
+        $this->assertDatabaseHas('direct_messages', [
             'sender_id' => $applicant->id,
             'body' => 'What should I bring?',
         ]);
-        $this->assertDatabaseHas('private_messages', [
-            'repliable_type' => 'competition_request',
-            'repliable_id' => $competitionRequest->id,
-            'sender_id' => $organizer->id,
-            'body' => 'Just yourself!',
-        ]);
-
-        $messages = $competitionRequest->fresh()->messages()->get();
-        $this->assertCount(2, $messages);
-        $this->assertSame('What should I bring?', $messages->first()->body);
-        $this->assertSame('Just yourself!', $messages->last()->body);
-
-        // An unrelated third user cannot post into the thread.
-        $stranger = User::factory()->create();
-        $this->actingAs($stranger)
-            ->post(route('competitions.requests.reply', $competitionRequest), ['body' => 'Let me in'])
-            ->assertForbidden();
     }
 
     public function test_group_chat_unlocks_once_two_applicants_are_approved(): void

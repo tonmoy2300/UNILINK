@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class CompetitionRequest extends Model
 {
@@ -25,18 +24,16 @@ class CompetitionRequest extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function messages(): MorphMany
-    {
-        return $this->morphMany(PrivateMessage::class, 'repliable')->oldest();
-    }
-
-    public function isVisibleTo(User $user): bool
-    {
-        return $user->id === $this->user_id || $user->id === $this->competition->organizer_id;
-    }
-
+    /**
+     * Once approved, the applicant and organizer talk via the normal
+     * direct-message inbox rather than a thread scoped to this request —
+     * this just decides whether that DM link should show. The competition
+     * as a whole still has its own group chat (see Competition::groupMessages())
+     * for once 2+ applicants are approved, since a DM is only ever 1-on-1.
+     */
     public function canMessage(User $user): bool
     {
-        return $this->status === 'approved' && $this->isVisibleTo($user);
+        return $this->status === 'approved'
+            && ($user->id === $this->user_id || $user->id === $this->competition->organizer_id);
     }
 }

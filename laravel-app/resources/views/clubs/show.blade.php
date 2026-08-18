@@ -120,9 +120,9 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
-                            @unless ($member->id === auth()->id())
+                            @if ($isAdmin && $member->id !== auth()->id())
                                 <a href="{{ route('messages.show', $member) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">Message</a>
-                            @endunless
+                            @endif
                             @if ($isOwner && $role !== 'owner')
                                 <form action="{{ route('clubs.members.role', [$club, $member]) }}" method="POST" class="flex items-center gap-2">
                                     @csrf

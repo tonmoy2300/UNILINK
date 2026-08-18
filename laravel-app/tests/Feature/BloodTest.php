@@ -51,7 +51,7 @@ class BloodTest extends TestCase
         $this->assertNotNull($response->contact_revealed_at);
     }
 
-    public function test_donor_and_requester_can_privately_reply_but_others_cannot(): void
+    public function test_accepting_a_donor_offer_lets_both_sides_dm_each_other(): void
     {
         $requester = User::factory()->create();
         $bloodRequest = BloodRequest::factory()->create(['requester_id' => $requester->id]);
@@ -65,38 +65,49 @@ class BloodTest extends TestCase
             ->where('donor_id', $donor->id)
             ->firstOrFail();
 
-        // Donor (response owner) can reply.
-        $this->actingAs($donor)
-            ->post(route('blood.responses.reply', $response), ['body' => 'What time works?'])
-            ->assertRedirect(route('blood.show', $bloodRequest));
+        // Before acceptance, canMessage() is false — the "Message" link/DM is gated on this.
+        $this->assertFalse($response->fresh()->canMessage($donor));
 
-        // Requester (parent request owner) can reply.
         $this->actingAs($requester)
-            ->post(route('blood.responses.reply', $response), ['body' => 'Tomorrow morning?'])
+            ->post(route('blood.responses.accept', [$bloodRequest, $response]))
             ->assertRedirect(route('blood.show', $bloodRequest));
 
-        $this->assertDatabaseHas('private_messages', [
-            'repliable_type' => 'blood_response',
-            'repliable_id' => $response->id,
+        $response->refresh();
+        $this->assertSame('accepted', $response->status);
+        $this->assertTrue($response->canMessage($donor));
+        $this->assertTrue($response->canMessage($requester));
+
+        // Acceptance unlocks the normal DM inbox, not a response-scoped thread.
+        $this->actingAs($donor)
+            ->post(route('messages.store', $requester), ['body' => 'What time works?'])
+            ->assertRedirect(route('messages.show', $requester));
+
+        $this->assertDatabaseHas('direct_messages', [
             'sender_id' => $donor->id,
             'body' => 'What time works?',
         ]);
-        $this->assertDatabaseHas('private_messages', [
-            'repliable_type' => 'blood_response',
-            'repliable_id' => $response->id,
-            'sender_id' => $requester->id,
-            'body' => 'Tomorrow morning?',
-        ]);
+    }
 
-        $messages = $response->fresh()->messages()->get();
-        $this->assertCount(2, $messages);
-        $this->assertSame('What time works?', $messages->first()->body);
-        $this->assertSame('Tomorrow morning?', $messages->last()->body);
+    public function test_only_the_requester_can_accept_or_decline_a_donor_offer(): void
+    {
+        $requester = User::factory()->create();
+        $bloodRequest = BloodRequest::factory()->create(['requester_id' => $requester->id]);
 
-        // An unrelated third user cannot post into the thread.
+        $donor = User::factory()->create();
+        $this->actingAs($donor)->post(route('blood.respond', $bloodRequest), ['message' => 'I can donate.']);
+        $response = BloodResponse::where('blood_request_id', $bloodRequest->id)
+            ->where('donor_id', $donor->id)
+            ->firstOrFail();
+
         $stranger = User::factory()->create();
         $this->actingAs($stranger)
-            ->post(route('blood.responses.reply', $response), ['body' => 'Let me in'])
+            ->post(route('blood.responses.accept', [$bloodRequest, $response]))
             ->assertForbidden();
+
+        $this->actingAs($requester)
+            ->post(route('blood.responses.decline', [$bloodRequest, $response]))
+            ->assertRedirect(route('blood.show', $bloodRequest));
+
+        $this->assertSame('declined', $response->fresh()->status);
     }
 }

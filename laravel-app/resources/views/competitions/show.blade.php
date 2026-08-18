@@ -79,7 +79,7 @@
                             @endif
 
                             @if ($req->canMessage(auth()->user()))
-                                <x-private-thread :messages="$req->messages" :action="route('competitions.requests.reply', $req)" />
+                                <a href="{{ route('messages.show', $req->user) }}" class="btn-outline text-sm mt-3">Message {{ $req->user->name }}</a>
                             @endif
                         </div>
                     @empty
@@ -96,7 +96,7 @@
                     </p>
 
                     @if ($myRequest->canMessage(auth()->user()))
-                        <x-private-thread :messages="$myRequest->messages" :action="route('competitions.requests.reply', $myRequest)" />
+                        <a href="{{ route('messages.show', $competition->organizer) }}" class="btn-outline text-sm mt-2">Message {{ $competition->organizer->name }}</a>
                     @endif
                 @elseif ($competition->status !== 'open')
                     <p class="text-sm text-ink-600">Registration for this competition is closed.</p>

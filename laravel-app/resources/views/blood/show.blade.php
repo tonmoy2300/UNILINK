@@ -46,19 +46,42 @@
                                         @endif
                                     </div>
                                 </div>
-                                @if ($response->contactIsRevealed())
-                                    <span class="pill bg-blue-100 text-blue-700 border-2 border-ink">Contact Shared</span>
-                                @elseif ($response->requester_consent)
-                                    <span class="pill bg-green-100 text-green-700 border-2 border-ink">Waiting on donor</span>
-                                @else
-                                    <form action="{{ route('blood.consent', $response) }}" method="POST">
-                                        @csrf
-                                        <button class="btn-outline text-xs px-3 py-1">
-                                            Agree to Share Contact
-                                        </button>
-                                    </form>
-                                @endif
+                                <span class="pill border-2 border-ink {{ match($response->status) {
+                                    'accepted' => 'bg-green-100 text-green-700',
+                                    'declined' => 'bg-coral-100 text-coral-700',
+                                    default => 'bg-yellow-100 text-title',
+                                } }}">{{ ucfirst($response->status) }}</span>
                             </div>
+
+                            @if ($response->status === 'pending')
+                                <div class="flex gap-3 mt-3">
+                                    <form action="{{ route('blood.responses.accept', [$bloodRequest, $response]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-green text-sm">Accept</button>
+                                    </form>
+                                    <form action="{{ route('blood.responses.decline', [$bloodRequest, $response]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-danger text-sm">Decline</button>
+                                    </form>
+                                </div>
+                            @endif
+
+                            @if ($response->status === 'accepted')
+                                <div class="mt-3">
+                                    @if ($response->contactIsRevealed())
+                                        <span class="pill bg-blue-100 text-blue-700 border-2 border-ink">Contact Shared</span>
+                                    @elseif ($response->requester_consent)
+                                        <span class="pill bg-green-100 text-green-700 border-2 border-ink">Waiting on donor</span>
+                                    @else
+                                        <form action="{{ route('blood.consent', $response) }}" method="POST">
+                                            @csrf
+                                            <button class="btn-outline text-xs px-3 py-1">
+                                                Agree to Share Contact
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
+                            @endif
 
                             @if ($response->contactIsRevealed())
                                 <div class="mt-3 ml-11 text-sm bg-blue-50 border border-ink-200 rounded-xl p-3">
@@ -69,8 +92,8 @@
                                 </div>
                             @endif
 
-                            @if ($response->isVisibleTo(auth()->user()))
-                                <x-private-thread :messages="$response->messages" :action="route('blood.responses.reply', $response)" />
+                            @if ($response->canMessage(auth()->user()))
+                                <a href="{{ route('messages.show', $response->donor) }}" class="btn-outline text-sm mt-3">Message {{ $response->donor->name }}</a>
                             @endif
                         </div>
                     @empty
@@ -83,27 +106,33 @@
                 <h3 class="text-lg font-display font-extrabold tracking-tight text-ink-900 mb-4">Offer to Help</h3>
 
                 @if ($myResponse)
-                    <p class="text-sm text-ink-600 mb-3">You've already offered to help with this request.</p>
-                    @if ($myResponse->contactIsRevealed())
-                        <div class="text-sm bg-blue-50 border border-ink-200 rounded-xl p-3">
-                            <p><strong>Requester email:</strong> {{ $bloodRequest->requester->email }}</p>
-                            @if ($bloodRequest->requester->phone)
-                                <p><strong>Requester phone:</strong> {{ $bloodRequest->requester->phone }}</p>
-                            @endif
-                        </div>
-                    @elseif ($myResponse->donor_consent)
-                        <p class="text-sm text-green-500 font-semibold">Waiting for the requester to agree to share contact details.</p>
-                    @else
-                        <form action="{{ route('blood.consent', $myResponse) }}" method="POST">
-                            @csrf
-                            <button class="btn-outline">
-                                Agree to Share My Contact
-                            </button>
-                        </form>
+                    <p class="text-sm text-ink-600 mb-3">
+                        You've already offered to help with this request &mdash;
+                        <span class="font-semibold">{{ $myResponse->status }}</span>.
+                    </p>
+
+                    @if ($myResponse->status === 'accepted')
+                        @if ($myResponse->contactIsRevealed())
+                            <div class="text-sm bg-blue-50 border border-ink-200 rounded-xl p-3">
+                                <p><strong>Requester email:</strong> {{ $bloodRequest->requester->email }}</p>
+                                @if ($bloodRequest->requester->phone)
+                                    <p><strong>Requester phone:</strong> {{ $bloodRequest->requester->phone }}</p>
+                                @endif
+                            </div>
+                        @elseif ($myResponse->donor_consent)
+                            <p class="text-sm text-green-500 font-semibold">Waiting for the requester to agree to share contact details.</p>
+                        @else
+                            <form action="{{ route('blood.consent', $myResponse) }}" method="POST">
+                                @csrf
+                                <button class="btn-outline">
+                                    Agree to Share My Contact
+                                </button>
+                            </form>
+                        @endif
                     @endif
 
-                    @if ($myResponse->isVisibleTo(auth()->user()))
-                        <x-private-thread :messages="$myResponse->messages" :action="route('blood.responses.reply', $myResponse)" />
+                    @if ($myResponse->canMessage(auth()->user()))
+                        <a href="{{ route('messages.show', $bloodRequest->requester) }}" class="btn-outline text-sm mt-2">Message {{ $bloodRequest->requester->name }}</a>
                     @endif
                 @else
                     <form action="{{ route('blood.respond', $bloodRequest) }}" method="POST" class="space-y-4">

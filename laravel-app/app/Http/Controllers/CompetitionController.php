@@ -47,30 +47,16 @@ class CompetitionController extends Controller
 
         $isOrganizer = $competition->organizer_id === $request->user()->id;
 
-        $myRequest?->load('messages.sender');
-
         $groupChatVisible = $competition->isGroupChatVisibleTo($request->user());
 
         return view('competitions.show', [
             'competition' => $competition,
             'myRequest' => $myRequest,
             'isOrganizer' => $isOrganizer,
-            'requests' => $isOrganizer ? $competition->requests()->with(['user', 'messages.sender'])->get() : collect(),
+            'requests' => $isOrganizer ? $competition->requests()->with('user')->get() : collect(),
             'groupChatVisible' => $groupChatVisible,
             'groupMessages' => $groupChatVisible ? $competition->groupMessages()->with('sender')->get() : collect(),
         ]);
-    }
-
-    public function reply(StorePrivateMessageRequest $request, CompetitionRequest $competitionRequest): RedirectResponse
-    {
-        abort_unless($competitionRequest->canMessage($request->user()), 403);
-
-        $competitionRequest->messages()->create([
-            'sender_id' => $request->user()->id,
-            'body' => $request->validated('body'),
-        ]);
-
-        return redirect()->route('competitions.show', $competitionRequest->competition_id);
     }
 
     public function groupReply(StorePrivateMessageRequest $request, Competition $competition): RedirectResponse

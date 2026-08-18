@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class BloodResponse extends Model
 {
@@ -46,14 +45,15 @@ class BloodResponse extends Model
         return $this->donor_consent && $this->requester_consent;
     }
 
-    public function messages(): MorphMany
+    /**
+     * Once the requester accepts this donor's offer, the two talk via the
+     * normal direct-message inbox rather than a thread scoped to this
+     * response.
+     */
+    public function canMessage(User $user): bool
     {
-        return $this->morphMany(PrivateMessage::class, 'repliable')->oldest();
-    }
-
-    public function isVisibleTo(User $user): bool
-    {
-        return $user->id === $this->donor_id || $user->id === $this->bloodRequest->requester_id;
+        return $this->status === 'accepted'
+            && ($user->id === $this->donor_id || $user->id === $this->bloodRequest->requester_id);
     }
 
     public function markConsentGiven(User $actingUser): void

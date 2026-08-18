@@ -85,7 +85,7 @@
                             @endif
 
                             @if ($response->canMessage(auth()->user()))
-                                <x-private-thread :messages="$response->messages" :action="route('linkup.responses.reply', $response)" />
+                                <a href="{{ route('messages.show', $response->user) }}" class="btn-outline text-sm mt-3">Message {{ $response->user->name }}</a>
                             @endif
                         </div>
                     @empty
@@ -124,7 +124,7 @@
                     </p>
 
                     @if ($myResponse->canMessage(auth()->user()))
-                        <x-private-thread :messages="$myResponse->messages" :action="route('linkup.responses.reply', $myResponse)" />
+                        <a href="{{ route('messages.show', $linkup->user) }}" class="btn-outline text-sm mt-2">Message {{ $linkup->user->name }}</a>
                     @endif
                 @endif
             </div>

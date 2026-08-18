@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\RespondLinkupRequest;
 use App\Http\Requests\StoreLinkupRequest;
-use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\LinkupRequest;
 use App\Models\LinkupResponse;
 use App\Notifications\LinkupResponseDecided;
@@ -44,26 +43,13 @@ class LinkupController extends Controller
         $isOwner = $linkup->isOwnedBy($request->user());
         $myResponse = $linkup->responses()->where('user_id', $request->user()->id)->first();
 
-        $linkup->load($isOwner ? ['responses.user', 'responses.messages.sender'] : []);
-        $myResponse?->load('messages.sender');
+        $linkup->load($isOwner ? ['responses.user'] : []);
 
         return view('linkup.show', [
             'linkup' => $linkup,
             'isOwner' => $isOwner,
             'myResponse' => $myResponse,
         ]);
-    }
-
-    public function reply(StorePrivateMessageRequest $request, LinkupResponse $response): RedirectResponse
-    {
-        abort_unless($response->canMessage($request->user()), 403);
-
-        $response->messages()->create([
-            'sender_id' => $request->user()->id,
-            'body' => $request->validated('body'),
-        ]);
-
-        return redirect()->route('linkup.show', $response->linkup_request_id);
     }
 
     public function respond(RespondLinkupRequest $request, LinkupRequest $linkup): RedirectResponse

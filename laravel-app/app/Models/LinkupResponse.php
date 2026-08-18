@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class LinkupResponse extends Model
 {
@@ -26,18 +25,14 @@ class LinkupResponse extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function messages(): MorphMany
-    {
-        return $this->morphMany(PrivateMessage::class, 'repliable')->oldest();
-    }
-
-    public function isVisibleTo(User $user): bool
-    {
-        return $user->id === $this->user_id || $user->id === $this->linkupRequest->user_id;
-    }
-
+    /**
+     * Once approved, the two people talk via the normal direct-message
+     * inbox (Conversation/DirectMessage) rather than a thread scoped to
+     * this response — this just decides whether that DM link should show.
+     */
     public function canMessage(User $user): bool
     {
-        return $this->status === 'approved' && $this->isVisibleTo($user);
+        return $this->status === 'approved'
+            && ($user->id === $this->user_id || $user->id === $this->linkupRequest->user_id);
     }
 }

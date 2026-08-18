@@ -57,7 +57,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/competitions/{competition}/group-messages', [CompetitionController::class, 'groupReply'])->middleware('throttle:content-writes')->name('competitions.group.reply');
     Route::post('/competitions/{competition}/close', [CompetitionController::class, 'close'])->middleware('throttle:content-writes')->name('competitions.close');
     Route::delete('/competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
-    Route::post('/competitions/requests/{competitionRequest}/messages', [CompetitionController::class, 'reply'])->middleware('throttle:content-writes')->name('competitions.requests.reply');
 
     // LinkUp
     Route::get('/linkup', [LinkupController::class, 'index'])->name('linkup.index');
@@ -69,7 +68,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/linkup/{linkup}/responses/{response}/reject', [LinkupController::class, 'rejectResponse'])->middleware('throttle:content-writes')->name('linkup.responses.reject');
     Route::post('/linkup/{linkup}/close', [LinkupController::class, 'close'])->middleware('throttle:content-writes')->name('linkup.close');
     Route::delete('/linkup/{linkup}', [LinkupController::class, 'destroy'])->name('linkup.destroy');
-    Route::post('/linkup/responses/{response}/messages', [LinkupController::class, 'reply'])->middleware('throttle:content-writes')->name('linkup.responses.reply');
 
     // Blood donation
     Route::get('/blood', [BloodController::class, 'index'])->name('blood.index');
@@ -77,10 +75,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/blood', [BloodController::class, 'store'])->middleware('throttle:content-writes')->name('blood.store');
     Route::get('/blood/{bloodRequest}', [BloodController::class, 'show'])->name('blood.show');
     Route::post('/blood/{bloodRequest}/respond', [BloodController::class, 'respond'])->middleware('throttle:content-writes')->name('blood.respond');
+    Route::post('/blood/{bloodRequest}/responses/{response}/accept', [BloodController::class, 'acceptResponse'])->middleware('throttle:content-writes')->name('blood.responses.accept');
+    Route::post('/blood/{bloodRequest}/responses/{response}/decline', [BloodController::class, 'declineResponse'])->middleware('throttle:content-writes')->name('blood.responses.decline');
     Route::post('/blood/responses/{response}/consent', [BloodController::class, 'consent'])->middleware('throttle:content-writes')->name('blood.consent');
     Route::post('/blood/{bloodRequest}/close', [BloodController::class, 'close'])->middleware('throttle:content-writes')->name('blood.close');
     Route::delete('/blood/{bloodRequest}', [BloodController::class, 'destroy'])->name('blood.destroy');
-    Route::post('/blood/responses/{response}/messages', [BloodController::class, 'reply'])->middleware('throttle:content-writes')->name('blood.responses.reply');
 
     // Direct messages
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');

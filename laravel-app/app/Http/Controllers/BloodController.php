@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\RespondBloodRequestRequest;
 use App\Http\Requests\StoreBloodRequestRequest;
-use App\Http\Requests\StorePrivateMessageRequest;
 use App\Models\BloodRequest;
 use App\Models\BloodResponse;
 use App\Notifications\BloodContactRevealed;
+use App\Notifications\BloodResponseDecided;
 use App\Notifications\NewBloodResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,26 +49,13 @@ class BloodController extends Controller
         $isOwner = $bloodRequest->isOwnedBy($request->user());
         $myResponse = $bloodRequest->responses()->where('donor_id', $request->user()->id)->first();
 
-        $bloodRequest->load($isOwner ? ['responses.donor', 'responses.messages.sender'] : []);
-        $myResponse?->load('messages.sender');
+        $bloodRequest->load($isOwner ? ['responses.donor'] : []);
 
         return view('blood.show', [
             'bloodRequest' => $bloodRequest,
             'isOwner' => $isOwner,
             'myResponse' => $myResponse,
         ]);
-    }
-
-    public function reply(StorePrivateMessageRequest $request, BloodResponse $response): RedirectResponse
-    {
-        abort_unless($response->isVisibleTo($request->user()), 403);
-
-        $response->messages()->create([
-            'sender_id' => $request->user()->id,
-            'body' => $request->validated('body'),
-        ]);
-
-        return redirect()->route('blood.show', $response->blood_request_id);
     }
 
     public function respond(RespondBloodRequestRequest $request, BloodRequest $bloodRequest): RedirectResponse
@@ -81,6 +68,30 @@ class BloodController extends Controller
         );
 
         $bloodRequest->requester->notify(new NewBloodResponse($response));
+
+        return redirect()->route('blood.show', $bloodRequest);
+    }
+
+    public function acceptResponse(Request $request, BloodRequest $bloodRequest, BloodResponse $response): RedirectResponse
+    {
+        $this->authorize('update', $bloodRequest);
+
+        abort_unless($response->blood_request_id === $bloodRequest->id, 404);
+
+        $response->update(['status' => 'accepted']);
+        $response->donor->notify(new BloodResponseDecided($response));
+
+        return redirect()->route('blood.show', $bloodRequest);
+    }
+
+    public function declineResponse(Request $request, BloodRequest $bloodRequest, BloodResponse $response): RedirectResponse
+    {
+        $this->authorize('update', $bloodRequest);
+
+        abort_unless($response->blood_request_id === $bloodRequest->id, 404);
+
+        $response->update(['status' => 'declined']);
+        $response->donor->notify(new BloodResponseDecided($response));
 
         return redirect()->route('blood.show', $bloodRequest);
     }

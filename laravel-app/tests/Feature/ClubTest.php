@@ -294,4 +294,23 @@ class ClubTest extends TestCase
         $showResponse->assertOk();
         $showResponse->assertSee('I would love to join this club!');
     }
+
+    public function test_only_club_admins_see_the_message_link_on_the_member_list(): void
+    {
+        [$owner, $member, $club] = $this->makeClubWithOwnerAndMember();
+        $otherMember = User::factory()->create();
+        $club->memberships()->create([
+            'user_id' => $otherMember->id,
+            'status' => 'approved',
+            'responded_at' => now(),
+        ]);
+
+        $ownerView = $this->actingAs($owner)->get(route('clubs.show', $club));
+        $ownerView->assertOk();
+        $ownerView->assertSee(route('messages.show', $member), false);
+
+        $memberView = $this->actingAs($member)->get(route('clubs.show', $club));
+        $memberView->assertOk();
+        $memberView->assertDontSee(route('messages.show', $otherMember), false);
+    }
 }
