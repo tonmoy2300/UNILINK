@@ -2,7 +2,7 @@
 
 This repo is already initialized locally as a git repository (`git init` was run at this folder — the one containing this file). This guide walks you through getting it onto GitHub so you can view it from any device.
 
-> **Why this file exists:** the Laravel app used to carry its own `.git` folder (inside `laravel-app/`), but it was still pointed at the upstream `laravel/laravel` template repo and never actually tracked the real UniLink code. That's been replaced with a fresh, clean repo rooted here at `unilink_fixed/`, covering both the Laravel app and the original Python prototype.
+> **Why this file exists:** the Laravel app used to carry its own `.git` folder (inside `laravel-app/`), but it was still pointed at the upstream `laravel/laravel` template repo and never actually tracked the real UniLink code. That's been replaced with a fresh, clean repo rooted here at `unilink_fixed/`.
 
 ## 1. The first commit is already done
 
@@ -15,7 +15,7 @@ git status
 git log --oneline
 ```
 
-`git status` should print `nothing to commit, working tree clean` when there's nothing new, and should **never** show `laravel-app/vendor/`, `laravel-app/node_modules/`, `laravel-app/.env`, `laravel-app/database/database.sqlite`, or `.venv/` — the `.gitignore` files already exclude all of these.
+`git status` should print `nothing to commit, working tree clean` when there's nothing new, and should **never** show `laravel-app/vendor/`, `laravel-app/node_modules/`, `laravel-app/.env`, or `laravel-app/database/database.sqlite` — the `.gitignore` files already exclude all of these.
 
 You'll use `git add -A` + `git commit` again in step 5 below, once you've made new changes of your own.
 

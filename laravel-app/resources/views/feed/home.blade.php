@@ -43,7 +43,7 @@
                             <form action="{{ route('feed.like', $post) }}" method="POST">
                                 @csrf
                                 <button type="submit" class="inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-semibold transition-colors duration-150 {{ $post->liked_by_viewer ? 'bg-yellow-100 border-ink text-title' : 'border-transparent text-ink-600 hover:border-ink hover:bg-cream' }}">
-                                    <span aria-hidden="true">{{ $post->liked_by_viewer ? '&#9733;' : '&#9734;' }}</span>
+                                    <span aria-hidden="true">{{ $post->liked_by_viewer ? '★' : '☆' }}</span>
                                     {{ $post->likes_count ?? 0 }} {{ Str::plural('Like', $post->likes_count ?? 0) }}
                                 </button>
                             </form>

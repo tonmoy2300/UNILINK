@@ -1,15 +1,12 @@
 # UniLink – University Connection Platform
 
-This repo contains two versions of the app:
-
-- **`laravel-app/`** — the current, actively developed version (PHP/Laravel web app), now with a Neo-Brutalism UI (bold flat colors, thick black borders, hard offset shadows). See below.
-- **Root folder (`main.py`, `modules/`, `database/`)** — the original desktop prototype (Tkinter + MySQL). Instructions further down.
+A Laravel web app for university students: a campus news feed, clubs with membership approval, study/hangout meetup requests, a blood donor board, competitions, and direct messaging.
 
 New here? See [GITHUB_SETUP.md](GITHUB_SETUP.md) for how this repo got onto GitHub and how to push your own changes.
 
 ---
 
-## 🚀 Running the Laravel app (current version)
+## 🚀 Running the app
 
 The app already has its dependencies installed (`vendor/`, `node_modules/`) and is configured to use **SQLite** locally, so no MySQL/XAMPP setup is needed.
 
@@ -45,143 +42,20 @@ To use MySQL instead of SQLite, edit `laravel-app/.env` and switch the commented
 
 ---
 
-## 🖥️ Running the original desktop prototype (Tkinter + MySQL)
+## 📱 What you can do
 
-Welcome! This is a simple desktop app to connect university students. You can share posts, join clubs, swipe for hangouts, and more. No coding experience needed to run it!
-
----
-
-## 🚀 How to Run the App (Step-by-Step)
-
-### Step 1: Install Python
-If you don't have Python installed:
-1. Go to [python.org](https://www.python.org/downloads/)
-2. Download the latest version for Windows
-3. Run the installer and check "Add Python to PATH"
-4. Open Command Prompt and type `python --version` to check
-
-### Step 2: Install MySQL (Database)
-The app needs MySQL to store data. We recommend XAMPP (easy for beginners):
-1. Download XAMPP from [apachefriends.org](https://www.apachefriends.org/download.html)
-2. Install it (choose default options)
-3. Open XAMPP Control Panel
-4. Start "MySQL" by clicking the Start button next to it
-5. That's it! MySQL is running with default settings (no password needed)
-
-### Step 3: Install Required Software
-1. Open Command Prompt (search for "cmd" in Windows)
-2. Navigate to the folder where you have this project (e.g., `cd Downloads\unilink_fixed\unilink_fixed`)
-3. Run this command:
-   ```
-   pip install mysql-connector-python bcrypt pillow
-   ```
-   This installs the needed libraries.
-
-### Step 4: Set Up the Database
-1. In Command Prompt, make sure you're in the project folder
-2. Run:
-   ```
-   python database/setup_database.py
-   ```
-   This creates the database and adds demo data.
-
-### Step 5: Run the App
-1. In Command Prompt, run:
-   ```
-   python main.py
-   ```
-2. The app window will open!
+- **Feed**: campus news, posts, likes, comments
+- **Clubs**: join requests, admin/manager roles, events, announcements
+- **LinkUp**: post/respond to study or hangout requests, with owner approval before messaging unlocks
+- **Blood donation board**: request/offer blood, with mutual-consent contact reveal
+- **Competitions**: apply to compete, organizer approval, a group chat once 2+ people are approved
+- **Messages**: direct messaging between any two users
+- **Admin**: ban/unban users, assign club admins, moderate flagged content
 
 ---
 
-## 🔑 Demo Accounts to Login
+## 📝 More docs
 
-Use these to try the app:
-
-| Email                          | Password    | Role                  |
-|--------------------------------|-------------|-----------------------|
-| alice.johnson@university.edu   | admin123   | Admin + Club Owner   |
-| bob.smith@university.edu       | password123| Regular User         |
-| carol.white@university.edu     | password123| Regular User         |
-
-Just copy-paste the email and password into the login screen.
-
----
-
-## 📱 What You Can Do
-
-- **Home**: See university news, posts, and upcoming club events
-- **Hangout**: Swipe left/right on hangout offers (like Tinder for study buddies!)
-- **Clubs**: Join university clubs and post club events
-- **Blood**: Post or find blood donation requests
-- **Compete**: Post competitions and request to join
-- **Profile**: Update your info and interests
-
----
-
-## 🛠️ Troubleshooting
-
-- **App doesn't start?** Make sure MySQL is running in XAMPP
-- **Login fails?** Use the demo accounts above
-- **Error messages?** Check if Python and pip are installed correctly
-
-If you have issues, feel free to ask for help!
-
----
-
-## 📝 Notes for Developers
-
-If you want to modify the code:
-- Main app: `main.py`
-- Database setup: `database/setup_database.py`
-- User management: `modules/profile_manager.py`
-- Database connection: `modules/db_connection.py`
-
-Happy connecting! 🎓
-
-### Feature status
-
-| Feature | Status |
-|---|---|
-| Hangout (group chat) | ✅ Working |
-| University Clubs + Join requests | ✅ Working |
-| Club admin approval panel | ✅ Working (Admin account) |
-| Blood donation board | ✅ Working |
-| Post blood requests | ✅ Working |
-| Competitions & Events | ✅ Working |
-| Profile editing | ✅ Working |
-| Profile photo upload | ✅ Working (requires pillow) |
-| Interest tags | ✅ Working |
-| Blood group selection | ✅ Working |
-| Session management | ✅ Working |
-
----
-
-## 📁 Structure
-```
-unilink/
-├── main.py                        ← Launch this
-├── requirements.txt
-├── database/
-│   └── setup_database.py          ← Run once to set up MySQL
-├── modules/
-│   ├── db_connection.py           ← MySQL connection
-│   ├── profile_manager.py         ← All business logic
-│   └── ui_components.py           ← Custom Tkinter widgets
-└── assets/
-    └── profile_photos/            ← Uploaded photos stored here
-```
-
----
-
-## 🛠 Troubleshooting
-
-**"Cannot connect to MySQL"**
-→ Make sure MySQL / XAMPP is running.
-→ Check the password in `db_connection.py` and `setup_database.py`.
-
-**Login fails with correct password**
-→ Re-run `python database/setup_database.py` to recreate demo users.
-
-**Profile photos not showing**
-→ Install Pillow: `pip install pillow`
+- [HOW_I_BUILT_THIS.md](HOW_I_BUILT_THIS.md) — architecture walkthrough (routes → controllers → models → views)
+- [VIVA_PREP.md](VIVA_PREP.md) / [VIVA_TEAM_DIVISION.md](VIVA_TEAM_DIVISION.md) — defending this project to faculty
+- [laravel-app/DEPLOYMENT.md](laravel-app/DEPLOYMENT.md) — deploying the app for real (Docker included)
