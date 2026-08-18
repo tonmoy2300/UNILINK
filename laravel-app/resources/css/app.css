@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-ink-50 text-ink-900;
+    }
+    h1, h2, h3 {
+        @apply font-display font-bold;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-none border-2 border-ink-900 px-4 py-2 text-sm font-bold uppercase tracking-wide shadow-brutal-sm transition-all duration-100 hover:shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 active:shadow-none active:translate-x-0 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass-400;
+    }
+    .btn-block {
+        @apply flex w-full;
+    }
+    .btn-primary {
+        @apply btn bg-ink-900 text-white hover:bg-ink-800;
+    }
+    .btn-accent {
+        @apply btn bg-brass-400 text-ink-900 hover:bg-brass-300;
+    }
+    .btn-outline {
+        @apply btn bg-white text-ink-900 hover:bg-ink-50;
+    }
+    .btn-danger {
+        @apply btn bg-red-600 text-white hover:bg-red-500;
+    }
+
+    .card {
+        @apply rounded-none border-2 border-ink-900 bg-white shadow-brutal;
+    }
+
+    .pill {
+        @apply inline-flex items-center rounded-full border-2 border-ink-900 px-2.5 py-1 text-xs font-bold uppercase;
+    }
+    .pill-brand {
+        @apply pill bg-white text-ink-900;
+    }
+    .pill-accent {
+        @apply pill bg-brass-400 text-ink-900;
+    }
+
+    .page-title {
+        @apply font-display text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-ink-900;
+    }
+
+    .avatar-mono {
+        @apply flex items-center justify-center rounded-full border-2 border-ink-900 bg-ink-900 font-display font-bold text-white;
+    }
+
+    .field {
+        @apply w-full rounded-none border-2 border-ink-900 text-ink-900 focus:border-brass-400 focus:ring-brass-400;
+    }
+}
