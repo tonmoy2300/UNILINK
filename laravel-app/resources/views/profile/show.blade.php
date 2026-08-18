@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $profileUser->name . ' Profile - UNILINK')
 
@@ -51,10 +51,10 @@
 
         <!-- Activity Tabs -->
         <div class="flex space-x-4 mb-8 border-b border-ink-200">
-            <a href="?tab=posts" class="px-4 py-2 border-b-2 {{ request('tab') !== 'clubs' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
+            <a href="?tab=posts" class="px-4 py-2 border-b-2 {{ request('tab') !== 'clubs' ? 'border-blue-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Posts
             </a>
-            <a href="?tab=clubs" class="px-4 py-2 border-b-2 {{ request('tab') === 'clubs' ? 'border-brass-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
+            <a href="?tab=clubs" class="px-4 py-2 border-b-2 {{ request('tab') === 'clubs' ? 'border-blue-500 text-ink-900' : 'border-transparent text-ink-500' }} font-semibold transition-colors duration-150">
                 Clubs
             </a>
         </div>

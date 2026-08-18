@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'LinkUp - UNILINK')
 
@@ -40,7 +40,7 @@
                             <img src="{{ $request->user->profile_photo_url }}" alt="{{ $request->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
                             <div>
                                 <h4 class="font-semibold text-ink-900">{{ $request->user->name }}</h4>
-                                <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">{{ ucfirst(str_replace('_', ' ', $request->category)) }}</span>
+                                <span class="pill bg-green-100 text-green-700 border-2 border-ink">{{ ucfirst(str_replace('_', ' ', $request->category)) }}</span>
                             </div>
                         </div>
                     </div>

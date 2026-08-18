@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Blood Donations - UNILINK')
 
@@ -19,13 +19,13 @@
         <h2 class="mb-6 font-display text-2xl font-extrabold tracking-tight text-ink-900">Active Requests</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             @forelse ($requests as $req)
-                <div class="card border-l-4 border-l-brutalPink p-6">
+                <div class="card border-l-4 border-l-coral-400 p-6">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <h3 class="text-xl font-bold text-brutalPink">{{ $req->blood_group }}</h3>
+                            <h3 class="text-xl font-bold text-coral-400">{{ $req->blood_group }}</h3>
                             <p class="text-sm text-ink-500">Needed by {{ $req->requester->name }}</p>
                         </div>
-                        <span class="pill {{ $req->urgency === 'Critical' ? 'bg-red-50 text-red-600 border border-red-100' : ($req->urgency === 'High' ? 'bg-brutalPink-50 text-brutalPink-600 border border-brutalPink-100' : 'bg-brass-50 text-brass-700 border border-brass-200') }}">
+                        <span class="pill {{ $req->urgency === 'Critical' ? 'bg-coral-100 text-coral-700 border-2 border-ink' : ($req->urgency === 'High' ? 'bg-pink-100 text-coral-700 border-2 border-ink' : 'bg-blue-100 text-blue-700 border-2 border-ink') }}">
                             {{ ucfirst($req->urgency) }} Need
                         </span>
                     </div>
@@ -60,7 +60,7 @@
                 @forelse ($myRequests as $req)
                     <div class="card p-6">
                         <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold text-brutalPink">{{ $req->blood_group }}</h3>
+                            <h3 class="text-xl font-bold text-coral-400">{{ $req->blood_group }}</h3>
                             @if ($req->status === 'open')
                                 <form action="{{ route('blood.close', $req) }}" method="POST" style="display: inline;">
                                     @csrf

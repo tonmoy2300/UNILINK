@@ -1,17 +1,17 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $bloodRequest->blood_group . ' Blood Request - UNILINK')
 
 @section('content')
 <div class="py-12">
     <div class="max-w-2xl mx-auto px-4 space-y-6">
-        <div class="card p-6 border-l-4 border-l-brutalPink">
+        <div class="card p-6 border-l-4 border-l-coral-400">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h1 class="text-3xl font-display font-extrabold tracking-tight text-brutalPink">{{ $bloodRequest->blood_group }}</h1>
+                    <h1 class="text-3xl font-display font-extrabold tracking-tight text-coral-400">{{ $bloodRequest->blood_group }}</h1>
                     <p class="text-sm text-ink-600">Requested by {{ $bloodRequest->requester->name }}</p>
                 </div>
-                <span class="pill {{ $bloodRequest->urgency === 'Critical' ? 'bg-red-50 text-red-600 border border-red-100' : ($bloodRequest->urgency === 'High' ? 'bg-brutalPink-50 text-brutalPink-600 border border-brutalPink-100' : 'bg-brass-50 text-brass-700 border border-brass-200') }}">
+                <span class="pill {{ $bloodRequest->urgency === 'Critical' ? 'bg-coral-100 text-coral-700 border-2 border-ink' : ($bloodRequest->urgency === 'High' ? 'bg-pink-100 text-coral-700 border-2 border-ink' : 'bg-blue-100 text-blue-700 border-2 border-ink') }}">
                     {{ $bloodRequest->urgency }} Need
                 </span>
             </div>
@@ -26,7 +26,7 @@
             @endif
         </div>
 
-        <div class="rounded-xl border border-ink-200 bg-brass-50 p-4 text-sm text-ink-700">
+        <div class="rounded-xl border border-ink-200 bg-blue-50 p-4 text-sm text-ink-700">
             <strong>Privacy protection:</strong> Contact details are only shared once both the donor and requester explicitly consent.
         </div>
 
@@ -47,9 +47,9 @@
                                     </div>
                                 </div>
                                 @if ($response->contactIsRevealed())
-                                    <span class="pill bg-brass-50 text-brass-700 border border-brass-200">Contact Shared</span>
+                                    <span class="pill bg-blue-100 text-blue-700 border-2 border-ink">Contact Shared</span>
                                 @elseif ($response->requester_consent)
-                                    <span class="pill bg-brutalBlue-50 text-brutalBlue-500 border border-brutalBlue-100">Waiting on donor</span>
+                                    <span class="pill bg-green-100 text-green-700 border-2 border-ink">Waiting on donor</span>
                                 @else
                                     <form action="{{ route('blood.consent', $response) }}" method="POST">
                                         @csrf
@@ -61,7 +61,7 @@
                             </div>
 
                             @if ($response->contactIsRevealed())
-                                <div class="mt-3 ml-11 text-sm bg-brass-50 border border-ink-200 rounded-xl p-3">
+                                <div class="mt-3 ml-11 text-sm bg-blue-50 border border-ink-200 rounded-xl p-3">
                                     <p><strong>Email:</strong> {{ $response->donor->email }}</p>
                                     @if ($response->donor->phone)
                                         <p><strong>Phone:</strong> {{ $response->donor->phone }}</p>
@@ -85,14 +85,14 @@
                 @if ($myResponse)
                     <p class="text-sm text-ink-600 mb-3">You've already offered to help with this request.</p>
                     @if ($myResponse->contactIsRevealed())
-                        <div class="text-sm bg-brass-50 border border-ink-200 rounded-xl p-3">
+                        <div class="text-sm bg-blue-50 border border-ink-200 rounded-xl p-3">
                             <p><strong>Requester email:</strong> {{ $bloodRequest->requester->email }}</p>
                             @if ($bloodRequest->requester->phone)
                                 <p><strong>Requester phone:</strong> {{ $bloodRequest->requester->phone }}</p>
                             @endif
                         </div>
                     @elseif ($myResponse->donor_consent)
-                        <p class="text-sm text-brutalBlue-500 font-semibold">Waiting for the requester to agree to share contact details.</p>
+                        <p class="text-sm text-green-500 font-semibold">Waiting for the requester to agree to share contact details.</p>
                     @else
                         <form action="{{ route('blood.consent', $myResponse) }}" method="POST">
                             @csrf

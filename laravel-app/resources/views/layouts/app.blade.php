@@ -10,18 +10,18 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-ink-50">
+        <div class="min-h-screen bg-cream flex flex-col">
             @include('layouts.navigation')
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="border-b border-ink-200 bg-white">
+                <header class="border-b-2 border-ink bg-white">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -29,13 +29,15 @@
             @endisset
 
             <!-- Page Content -->
-            <main>
+            <main class="flex-1">
                 @isset($slot)
                     {{ $slot }}
                 @else
                     @yield('content')
                 @endisset
             </main>
+
+            @include('layouts.footer')
         </div>
     </body>
 </html>

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Home Feed - UNILINK')
 
@@ -52,11 +52,11 @@
                         <div class="flex space-x-4 mt-4 border-t border-ink-200 pt-3">
                             <form action="{{ route('feed.like', $post) }}" method="POST" style="display: inline;">
                                 @csrf
-                                <button type="submit" class="flex-1 text-center py-2 {{ $post->liked_by_viewer ? 'text-brass-600 font-semibold' : 'text-ink-700' }} hover:bg-brass-50 rounded-lg transition-colors duration-150">
+                                <button type="submit" class="flex-1 text-center py-2 {{ $post->liked_by_viewer ? 'text-blue-600 font-semibold' : 'text-ink-700' }} hover:bg-blue-50 rounded-lg transition-colors duration-150">
                                     {{ $post->liked_by_viewer ? 'Liked' : 'Like' }}
                                 </button>
                             </form>
-                            <a href="{{ route('feed.show', $post) }}" class="flex-1 text-center py-2 text-ink-700 hover:bg-brass-50 rounded-lg transition-colors duration-150">
+                            <a href="{{ route('feed.show', $post) }}" class="flex-1 text-center py-2 text-ink-700 hover:bg-blue-50 rounded-lg transition-colors duration-150">
                                 View
                             </a>
                         </div>
@@ -79,14 +79,14 @@
                 <div class="card p-6">
                     <h3 class="text-lg font-bold text-ink-900 mb-4">Quick Actions</h3>
                     <div class="space-y-2">
-                        <a href="{{ route('clubs.index') }}" class="block px-4 py-2 bg-brass-50 text-brass-700 border border-brass-200 font-semibold rounded-xl hover:bg-brass-100 transition-colors duration-150">
-                            → Clubs
+                        <a href="{{ route('clubs.index') }}" class="block px-4 py-2 bg-blue-100 text-blue-700 border-2 border-ink font-semibold rounded-xl hover:bg-blue-100 transition-colors duration-150">
+                            â†’ Clubs
                         </a>
-                        <a href="{{ route('linkup.index') }}" class="block px-4 py-2 bg-brass-50 text-brass-700 border border-brass-200 font-semibold rounded-xl hover:bg-brass-100 transition-colors duration-150">
-                            → LinkUp
+                        <a href="{{ route('linkup.index') }}" class="block px-4 py-2 bg-blue-100 text-blue-700 border-2 border-ink font-semibold rounded-xl hover:bg-blue-100 transition-colors duration-150">
+                            â†’ LinkUp
                         </a>
-                        <a href="{{ route('blood.index') }}" class="block px-4 py-2 bg-brass-50 text-brass-700 border border-brass-200 font-semibold rounded-xl hover:bg-brass-100 transition-colors duration-150">
-                            → Blood Donations
+                        <a href="{{ route('blood.index') }}" class="block px-4 py-2 bg-blue-100 text-blue-700 border-2 border-ink font-semibold rounded-xl hover:bg-blue-100 transition-colors duration-150">
+                            â†’ Blood Donations
                         </a>
                     </div>
                 </div>

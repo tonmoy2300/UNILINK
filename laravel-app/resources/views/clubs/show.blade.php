@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', $club->name . ' - UNILINK')
 
@@ -28,9 +28,9 @@
                                 <button class="btn-danger">Leave Club</button>
                             </form>
                         @elseif ($membership && $membership->status === 'pending')
-                            <span class="pill bg-brass-50 text-brass-700 border border-brass-200 inline-block">Request Pending</span>
+                            <span class="pill bg-blue-100 text-blue-700 border-2 border-ink inline-block">Request Pending</span>
                         @elseif ($membership && $membership->status === 'rejected')
-                            <span class="pill bg-red-50 text-red-600 border border-red-100 inline-block">Request Declined</span>
+                            <span class="pill bg-coral-100 text-coral-700 border-2 border-ink inline-block">Request Declined</span>
                         @elseif ($club->is_public)
                             <form action="{{ route('clubs.join', $club) }}" method="POST" class="inline">
                                 @csrf
@@ -114,7 +114,7 @@
                             <img src="{{ $member->profile_photo_url }}" alt="{{ $member->name }}" class="w-9 h-9 rounded-full border border-ink-200">
                             <div>
                                 <p class="font-semibold text-ink-900">{{ $member->name }}</p>
-                                <span class="pill {{ $role === 'owner' ? 'bg-brass-50 text-brass-700 border-brass-200' : ($role === 'admin' ? 'bg-brutalBlue-50 text-brutalBlue-500 border-brutalBlue-100' : ($role === 'moderator' ? 'bg-brutalPink-50 text-brutalPink-600 border-brutalPink-100' : '')) }}">
+                                <span class="pill {{ $role === 'owner' ? 'bg-blue-100 text-blue-700 border-2 border-ink' : ($role === 'admin' ? 'bg-green-100 text-green-700 border-2 border-ink' : ($role === 'moderator' ? 'bg-pink-100 text-coral-700 border-2 border-ink' : '')) }}">
                                     {{ $roleLabel }}
                                 </span>
                             </div>
@@ -192,7 +192,7 @@
                         <div class="flex justify-between items-center">
                             @if ($isAdmin)
                                 <label class="flex items-center gap-2 text-sm text-ink-700">
-                                    <input type="checkbox" name="is_announcement" value="1" class="rounded border-ink-300 text-brass-500 focus:ring-brass-500">
+                                    <input type="checkbox" name="is_announcement" value="1" class="rounded border-ink-300 text-blue-500 focus:ring-blue-500">
                                     Post as announcement (notifies all members)
                                 </label>
                             @else
@@ -208,7 +208,7 @@
 
             <div class="space-y-4">
                 @forelse ($posts as $post)
-                    <div class="card p-6 {{ $post->type === 'announcement' ? 'border-l-4 border-l-brass-400' : '' }}">
+                    <div class="card p-6 {{ $post->type === 'announcement' ? 'border-l-4 border-l-blue-400' : '' }}">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-3">
                                 <img src="{{ $post->user->profile_photo_url }}" alt="{{ $post->user->name }}" class="w-10 h-10 rounded-full border border-ink-200">
@@ -217,7 +217,7 @@
                                     <p class="text-sm text-ink-600">
                                         {{ $post->created_at->diffForHumans() }}
                                         @if ($post->type === 'announcement')
-                                            &middot; <span class="text-brass-700 font-semibold">Announcement</span>
+                                            &middot; <span class="text-blue-700 font-semibold">Announcement</span>
                                         @endif
                                     </p>
                                 </div>

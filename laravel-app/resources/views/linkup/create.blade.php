@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Post LinkUp Request - UNILINK')
 
@@ -12,7 +12,7 @@
                 @csrf
 
                 <div>
-                    <label for="title" class="block text-sm font-medium text-ink-700 mb-2">Title</label>
+                    <label for="title" class="block text-sm font-display font-semibold text-title mb-2">Title</label>
                     <input
                         type="text"
                         id="title"
@@ -28,7 +28,7 @@
                 </div>
 
                 <div>
-                    <label for="category" class="block text-sm font-medium text-ink-700 mb-2">What are you looking for?</label>
+                    <label for="category" class="block text-sm font-display font-semibold text-title mb-2">What are you looking for?</label>
                     <select
                         id="category"
                         name="category"
@@ -43,7 +43,7 @@
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-medium text-ink-700 mb-2">Description</label>
+                    <label for="description" class="block text-sm font-display font-semibold text-title mb-2">Description</label>
                     <textarea
                         id="description"
                         name="description"
@@ -55,7 +55,7 @@
                 </div>
 
                 <div>
-                    <label for="location" class="block text-sm font-medium text-ink-700 mb-2">Location (Optional)</label>
+                    <label for="location" class="block text-sm font-display font-semibold text-title mb-2">Location (Optional)</label>
                     <input
                         type="text"
                         id="location"
@@ -67,7 +67,7 @@
                 </div>
 
                 <div>
-                    <label for="starts_at" class="block text-sm font-medium text-ink-700 mb-2">Date &amp; Time (Optional)</label>
+                    <label for="starts_at" class="block text-sm font-display font-semibold text-title mb-2">Date &amp; Time (Optional)</label>
                     <input
                         type="datetime-local"
                         id="starts_at"

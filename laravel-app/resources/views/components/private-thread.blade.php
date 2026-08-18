@@ -1,11 +1,11 @@
 @props(['messages', 'action'])
 
 <div class="mt-4 border-t border-ink-200 pt-4">
-    <p class="text-sm font-semibold text-ink-700 mb-2">Private messages</p>
+    <p class="text-sm font-display font-semibold text-title mb-2">Private messages</p>
     <p class="text-xs text-ink-500 mb-3">Only visible to the two of you.</p>
     <div class="space-y-2 max-h-56 overflow-y-auto mb-3">
         @forelse ($messages as $message)
-            <div class="rounded-xl px-3 py-2 text-sm {{ $message->sender_id === auth()->id() ? 'bg-brass-50 text-ink-900 ml-8' : 'bg-ink-50 text-ink-800 mr-8' }}">
+            <div class="rounded-xl px-3 py-2 text-sm {{ $message->sender_id === auth()->id() ? 'bg-yellow-100 text-title ml-8' : 'bg-ink-50 text-ink-800 mr-8' }}">
                 <p class="font-semibold text-xs text-ink-500 mb-0.5">{{ $message->sender->name }} &middot; {{ $message->created_at->diffForHumans() }}</p>
                 <p>{{ $message->body }}</p>
             </div>

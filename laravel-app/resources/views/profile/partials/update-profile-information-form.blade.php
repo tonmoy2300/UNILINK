@@ -1,4 +1,4 @@
-<section>
+﻿<section>
     <header>
         <h2 class="font-display font-extrabold tracking-tight text-lg text-ink-900">
             {{ __('Profile Information') }}
@@ -88,7 +88,7 @@
                             type="checkbox"
                             name="interests[]"
                             value="{{ $interest->id }}"
-                            class="rounded border-ink-300 text-brass-500 focus:ring-brass-500"
+                            class="rounded border-ink-300 text-blue-500 focus:ring-blue-500"
                             @checked(in_array($interest->id, $selectedInterests))
                         >
                         {{ $interest->name }}
@@ -103,7 +103,7 @@
                     <p class="text-sm mt-2 text-ink-900">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-ink-600 hover:text-ink-900 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass-400">
+                        <button form="send-verification" class="underline text-sm text-ink-600 hover:text-ink-900 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
