@@ -1,9 +1,13 @@
 [build]
-builder = "RAILPACK"
-railpackVersion = "0.37.0"
-buildCommand = "composer install --no-dev --optimize-autoloader && npm install && npm run build"
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
 
 [deploy]
-startCommand = "php artisan migrate --force && php artisan config:cache && php artisan serve --host=0.0.0.0 --port=$PORT"
+# The Dockerfile's own CMD runs php-fpm on port 9000, meant to sit behind
+# the nginx container in docker-compose.yml. Railway needs one container
+# that speaks HTTP directly on $PORT, so override the runtime command to
+# use Laravel's built-in server instead. Wrapped in `sh -c` so $PORT is
+# expanded at container start (exec-form CMD args don't expand env vars).
+startCommand = "sh -c \"php artisan migrate --force && php artisan config:cache && php artisan serve --host=0.0.0.0 --port=$PORT\""
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10
