@@ -47,7 +47,7 @@ php artisan migrate --seed
 php artisan serve --port=8000
 ```
 
-Requires PHP 8.2+ (with the `pdo_sqlite` extension enabled), Composer, and Node.js. Then open http://127.0.0.1:8000. Run `npm run dev` in a separate terminal if you want live-reloading frontend assets, or `npm run build` for a production build.
+Requires PHP 8.4+ (with the `pdo_sqlite` extension enabled), Composer, and Node.js. Then open http://127.0.0.1:8000. Run `npm run dev` in a separate terminal if you want live-reloading frontend assets, or `npm run build` for a production build.
 
 ### 🔑 Demo login
 
