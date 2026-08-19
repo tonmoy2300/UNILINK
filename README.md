@@ -8,7 +8,9 @@ New here? See [GITHUB_SETUP.md](GITHUB_SETUP.md) for how this repo got onto GitH
 
 ## 🚀 Running the app
 
-The app already has its dependencies installed (`vendor/`, `node_modules/`) and is configured to use **SQLite** locally, so no MySQL/XAMPP setup is needed.
+The app is configured to use **SQLite** locally, so no MySQL/XAMPP setup is needed.
+
+### If you already have `vendor/`, `node_modules/`, and `.env` (this working copy)
 
 1. Open a terminal in `laravel-app/`:
    ```
@@ -29,6 +31,23 @@ The database (`database/database.sqlite`) is already migrated and seeded with de
 ```
 php artisan migrate:fresh --seed
 ```
+
+### Fresh clone (from GitHub)
+
+`vendor/`, `node_modules/`, `.env`, and the sqlite database are all gitignored, so a fresh `git clone` needs a one-time setup:
+
+```
+cd laravel-app
+composer install
+npm install
+copy .env.example .env      # macOS/Linux: cp .env.example .env
+php artisan key:generate
+type nul > database\database.sqlite   # macOS/Linux: touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve --port=8000
+```
+
+Requires PHP 8.2+ (with the `pdo_sqlite` extension enabled), Composer, and Node.js. Then open http://127.0.0.1:8000. Run `npm run dev` in a separate terminal if you want live-reloading frontend assets, or `npm run build` for a production build.
 
 ### 🔑 Demo login
 
