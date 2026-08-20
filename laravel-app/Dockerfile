@@ -28,6 +28,7 @@ COPY --from=assets /app/public/build ./public/build
 COPY . .
 
 RUN cp .env.example .env \
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod +x docker/entrypoint.sh
 
