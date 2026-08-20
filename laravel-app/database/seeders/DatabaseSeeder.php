@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin User',
             'username' => 'admin',
             'email' => 'admin@bubt.edu.bd',
+            'password' => '1234',
             'is_admin' => true,
             'department' => 'Computer Science & Engineering',
             'batch_year' => 2019,
@@ -46,8 +47,17 @@ class DatabaseSeeder extends Seeder
             'New to campus, still figuring out where everything is.',
         ];
 
-        $users = collect(range(1, 11))->map(function (int $i) use ($departments, $bloodGroups, $bios) {
+        $demoUsers = collect([
+            ['name' => 'Demo User One', 'username' => 'demo1', 'email' => 'demo1@bubt.edu.bd'],
+            ['name' => 'Demo User Two', 'username' => 'demo2', 'email' => 'demo2@bubt.edu.bd'],
+            ['name' => 'Demo User Three', 'username' => 'demo3', 'email' => 'demo3@bubt.edu.bd'],
+            ['name' => 'Demo User Four', 'username' => 'demo4', 'email' => 'demo4@bubt.edu.bd'],
+            ['name' => 'Demo User Five', 'username' => 'demo5', 'email' => 'demo5@bubt.edu.bd'],
+            ['name' => 'Demo User Six', 'username' => 'demo6', 'email' => 'demo6@bubt.edu.bd'],
+        ])->values()->map(function (array $userData, int $i) use ($departments, $bloodGroups, $bios) {
             return User::factory()->create([
+                ...$userData,
+                'password' => '1234',
                 'department' => $departments[$i % count($departments)],
                 'batch_year' => 2020 + ($i % 5),
                 'blood_group' => $bloodGroups[$i % count($bloodGroups)],
@@ -55,7 +65,7 @@ class DatabaseSeeder extends Seeder
             ]);
         });
 
-        $allUsers = $users->push($admin);
+        $allUsers = $demoUsers->push($admin);
 
         $interests = collect([
             'Music', 'Sports', 'Gaming', 'Coding', 'Reading', 'Travel',
