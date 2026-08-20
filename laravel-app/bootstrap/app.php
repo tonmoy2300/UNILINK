@@ -21,6 +21,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('web', [
             EnsureAccountIsActive::class,
         ]);
+
+        // Railway (like Heroku/Render) terminates TLS at its edge and forwards
+        // requests to the container over plain HTTP, setting X-Forwarded-Proto
+        // to tell us the original scheme was https. Without trusting that
+        // header, Laravel thinks every request is http and generates asset
+        // URLs (@vite, asset()) with http://, which browsers block as mixed
+        // content on an https page. The edge IP isn't fixed, so trust '*'.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
